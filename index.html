@@ -290,6 +290,9 @@
     <span id="toast-msg">Saved</span>
   </div>
 
+  <!-- Global Fixed Floating Tooltip (Zero layout shift / Zero overflow) -->
+  <div id="global-tooltip" role="tooltip" aria-hidden="true" class="fixed z-[9999] pointer-events-none opacity-0 transition-opacity duration-150 w-64 sm:w-72 max-w-[calc(100vw-24px)] p-3 rounded-xl bg-slate-800/95 backdrop-blur-md border border-white/15 shadow-2xl text-[11px] leading-relaxed text-slate-200" style="top: 0; left: 0;"></div>
+
   <script>
     /* =========================================================================
      * Data Model: 9 Categories (Weights = 100%) with Bilingual Guides & Tooltips
@@ -490,7 +493,7 @@
     const UI_TEXT = {
       en: {
         appTitle: 'Senior .NET Interview Scorecard',
-        appSubtitle: 'CHR.Health.Core / Financial & Partner Integrations',
+        appSubtitle: 'Charisma Health',
         btnNew: 'New',
         sharedTitle: 'Viewing shared candidate snapshot',
         sharedDesc: 'Save a copy to your device to edit, or dismiss to return to your saved cards.',
@@ -558,7 +561,7 @@
       },
       fa: {
         appTitle: 'کارت امتیازدهی مصاحبه سینیور دات‌نت',
-        appSubtitle: 'CHR.Health.Core / Financial و یکپارچه‌سازی شرکا',
+        appSubtitle: 'Charisma Health',
         btnNew: 'جدید',
         sharedTitle: 'در حال مشاهده نسخه اشتراکی کارجو',
         sharedDesc: 'برای ویرایش یک کپی روی دستگاه ذخیره کنید یا ببندید.',
@@ -636,7 +639,8 @@
     let probeOpen = false;
     let openGuides = {};
     let openNotes = {};
-    let openTooltips = {};
+    let activeTooltipId = null;
+    let tooltipPinned = false;
     let toastTimer = null;
 
     function createBlankCandidate(name = '') {
@@ -833,7 +837,7 @@
         const weighted = score ? (score * cat.weight).toFixed(3) : '—';
         const isGuideOpen = !!openGuides[cat.id];
         const isNoteOpen = !!openNotes[cat.id] || note.length > 0;
-        const isTipOpen = !!openTooltips[cat.id];
+        const isTipActive = activeTooltipId === cat.id;
 
         const tierLabel = cat.tier === 'mandatory' ? t.tierMandatory : cat.tier === 'nice' ? t.tierNice : t.tierBonus;
         const tierCls = cat.tier === 'mandatory'
@@ -854,20 +858,20 @@
             <!-- Header Row -->
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-md bg-white/10 border border-white/10 font-mono text-xs font-bold text-white">${cat.id}</span>
-                  <h3 class="text-sm sm:text-base font-bold text-white">${escapeHtml(cat.title[lang])}</h3>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${tierCls}">${tierLabel}</span>
-
-                  <!-- Info Icon / Hover & Tap Tooltip -->
-                  <div class="relative inline-flex items-center group">
-                    <button type="button" onclick="toggleTooltip('${cat.id}')" aria-label="Quick signals" class="w-5 h-5 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 flex items-center justify-center text-slate-400 hover:text-emerald-300 transition">
-                      <span class="font-mono text-[10px] font-bold">i</span>
-                    </button>
-                    <div class="${isTipOpen ? 'block' : 'hidden group-hover:block'} absolute z-30 bottom-full mb-2 ${lang === 'fa' ? 'right-0' : 'left-0'} w-64 sm:w-72 p-3 rounded-xl bg-slate-800 border border-white/15 shadow-2xl text-[11px] leading-relaxed text-slate-200 pointer-events-none">
-                      ${escapeHtml(cat.tooltip[lang])}
-                    </div>
-                  </div>
+                  <!-- Info Icon / Global Fixed Tooltip Trigger -->
+                  <button
+                    type="button"
+                    data-tooltip-trigger="${cat.id}"
+                    aria-label="Quick signals"
+                    onmouseenter="showTooltip(this, '${cat.id}')"
+                    onmouseleave="hideTooltip()"
+                    onfocus="showTooltip(this, '${cat.id}')"
+                    onblur="hideTooltip()"
+                    onclick="toggleTooltip(event, this, '${cat.id}')"
+                    class="w-5 h-5 rounded-full border flex items-center justify-center transition ${isTipActive ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-white/5 hover:bg-emerald-500/20 border-white/10 hover:border-emerald-400/40 text-slate-400 hover:text-emerald-300'}"
+                  >
+                    <span class="font-mono text-[10px] font-bold">i</span>
+                  </button>
                 </div>
                 <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(cat.signals[lang])}</p>
               </div>
@@ -1070,12 +1074,84 @@
       renderMatrix();
     }
 
-    function toggleTooltip(catId) {
-      const next = !openTooltips[catId];
-      openTooltips = {};
-      if (next) openTooltips[catId] = true;
-      renderMatrix();
+    function positionGlobalTooltip(triggerEl, catId) {
+      const cat = CATEGORIES.find(x => x.id === catId);
+      const pop = document.getElementById('global-tooltip');
+      if (!cat || !pop || !triggerEl) return;
+
+      const margin = 12;
+      const gap = 8;
+
+      pop.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      pop.style.textAlign = lang === 'fa' ? 'right' : 'left';
+      pop.textContent = cat.tooltip[lang];
+
+      const rect = triggerEl.getBoundingClientRect();
+      const popW = pop.offsetWidth;
+      const popH = pop.offsetHeight;
+
+      // Prefer above the trigger; flip below if not enough room
+      let top = rect.top - popH - gap;
+      if (top < margin) {
+        top = rect.bottom + gap;
+      }
+      // Clamp vertically strictly inside viewport
+      top = Math.max(margin, Math.min(top, window.innerHeight - popH - margin));
+
+      // Center horizontally on trigger, then clamp strictly inside viewport
+      let left = rect.left + (rect.width / 2) - (popW / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - popW - margin));
+
+      pop.style.top = `${Math.round(top)}px`;
+      pop.style.left = `${Math.round(left)}px`;
+      pop.setAttribute('aria-hidden', 'false');
+      pop.classList.remove('opacity-0');
+      pop.classList.add('opacity-100');
     }
+
+    function showTooltip(triggerEl, catId) {
+      if (tooltipPinned && activeTooltipId !== catId) return;
+      activeTooltipId = catId;
+      positionGlobalTooltip(triggerEl, catId);
+    }
+
+    function hideTooltip(force = false) {
+      if (tooltipPinned && !force) return;
+      activeTooltipId = null;
+      tooltipPinned = false;
+      const pop = document.getElementById('global-tooltip');
+      if (pop) {
+        pop.setAttribute('aria-hidden', 'true');
+        pop.classList.remove('opacity-100');
+        pop.classList.add('opacity-0');
+      }
+    }
+
+    function toggleTooltip(ev, triggerEl, catId) {
+      ev.stopPropagation();
+      if (activeTooltipId === catId && tooltipPinned) {
+        hideTooltip(true);
+      } else {
+        activeTooltipId = catId;
+        tooltipPinned = true;
+        positionGlobalTooltip(triggerEl, catId);
+      }
+    }
+
+    document.addEventListener('click', (ev) => {
+      if (!activeTooltipId) return;
+      if (!ev.target.closest('[data-tooltip-trigger]')) {
+        hideTooltip(true);
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (activeTooltipId) hideTooltip(true);
+    }, { passive: true, capture: true });
+
+    window.addEventListener('resize', () => {
+      if (activeTooltipId) hideTooltip(true);
+    }, { passive: true });
 
     function toggleProbe() {
       probeOpen = !probeOpen;
