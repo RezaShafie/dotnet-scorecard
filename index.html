@@ -17,9 +17,6 @@
             sans: ['Inter', 'system-ui', 'sans-serif'],
             fa: ['Vazirmatn', 'Tahoma', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            obsidian: '#0B0F17',
           }
         }
       }
@@ -46,7 +43,7 @@
           </div>
           <div class="min-w-0">
             <h1 id="app-title" class="text-sm sm:text-base font-bold text-white truncate">Senior .NET Interview Scorecard</h1>
-            <p id="app-subtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">Health</p>
+            <p id="app-subtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">CHR.Health.Core / Financial &amp; Partner Integrations</p>
           </div>
         </div>
 
@@ -97,7 +94,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- Left Column (8/12): Candidate Info + Matrix + System Design Probe -->
+      <!-- Left Column (8/12): Candidate Info + Matrix + Verbal Scenario Probe -->
       <div class="lg:col-span-8 space-y-5 min-w-0">
 
         <!-- Candidate Metadata Card -->
@@ -134,7 +131,7 @@
         <div class="flex items-center justify-between gap-2 px-1">
           <div>
             <h2 id="matrix-heading" class="text-sm sm:text-base font-bold text-white">Evaluation Matrix</h2>
-            <p id="matrix-sub" class="text-xs text-slate-400">Tap the info icon for quick signals or expand each guide for progressive questions.</p>
+            <p id="matrix-sub" class="text-xs text-slate-400">Hover or tap the info icon for quick signals, or expand each guide for progressive questions.</p>
           </div>
           <span id="scored-count-chip" class="px-3 py-1 rounded-full text-[11px] font-bold font-mono bg-white/5 border border-white/10 text-slate-300 shrink-0">0 / 9</span>
         </div>
@@ -142,19 +139,47 @@
         <!-- Category Cards (A-I) -->
         <div id="matrix-list" class="space-y-3.5"></div>
 
-        <!-- Master System Design Probe -->
-        <section class="rounded-2xl bg-slate-900/70 backdrop-blur border border-white/10 overflow-hidden shadow-xl shadow-black/20">
-          <button type="button" onclick="toggleProbe()" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-start hover:bg-white/[0.03] transition">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 id="probe-heading" class="text-sm sm:text-base font-bold text-white">Master System Design Probe</h2>
-                <span id="probe-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Optional • 20–25 min</span>
-              </div>
-              <p id="probe-scenario" class="text-xs text-slate-400 mt-1">Claim/policy submission to external partner API → internal settlement → user notification.</p>
+        <!-- New Verbal Scenario Probe Card (10–15 min • No Whiteboard) -->
+        <section id="verbal-probe-card" class="rounded-2xl bg-slate-900/70 backdrop-blur border border-indigo-400/25 p-5 shadow-xl shadow-black/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 id="verbal-title" class="text-sm sm:text-base font-bold text-white">Verbal Scenario Probe</h2>
+              <p id="verbal-subtitle" class="text-[11px] text-slate-400 mt-0.5">10–15 min • No Whiteboard • Troubleshooting &amp; System Thinking</p>
             </div>
-            <svg id="probe-chevron" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </button>
-          <div id="probe-body" class="hidden px-5 pb-5 pt-2 border-t border-white/5 space-y-3"></div>
+            <span id="verbal-badge" class="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">Read Out Loud</span>
+          </div>
+
+          <!-- Read-Out-Loud Prompt Box -->
+          <blockquote id="verbal-prompt" class="mb-4 rounded-xl border border-white/10 bg-slate-950/70 p-4 text-xs sm:text-sm leading-relaxed text-slate-200"></blockquote>
+
+          <!-- Collapsible Follow-Up Probes -->
+          <details class="group rounded-xl border border-white/10 bg-white/[0.02]" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.03] rounded-xl transition">
+              <span id="verbal-probes-heading">Follow-Up Probes &amp; What to Listen For</span>
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div id="verbal-probes-list" class="divide-y divide-white/10 border-t border-white/10 px-4 pb-3 text-xs leading-relaxed text-slate-300"></div>
+          </details>
+
+          <!-- Quick 1–4 Visual Guide -->
+          <div class="mt-4 grid gap-2 sm:grid-cols-3 text-[11px] leading-relaxed">
+            <div id="verbal-guide-weak" class="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-rose-200"></div>
+            <div id="verbal-guide-solid" class="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-amber-200"></div>
+            <div id="verbal-guide-strong" class="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-emerald-200"></div>
+          </div>
+
+          <!-- Interactive Verbal Score Selector (1–4) & Notes -->
+          <div class="mt-4 pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="lbl-verbal-score" class="text-xs font-bold text-slate-200">Verbal Scenario Score (1–4)</span>
+              <button id="btn-clear-verbal" type="button" onclick="setVerbalScore(0)" class="hidden text-[11px] font-semibold text-slate-500 hover:text-rose-300 transition">Clear</button>
+            </div>
+            <div id="verbal-score-pills" class="grid grid-cols-4 gap-2" dir="ltr"></div>
+            <div class="mt-3">
+              <label id="lbl-verbal-notes" for="input-verbal-notes" class="block text-[11px] font-semibold text-slate-400 mb-1.5">Verbal Scenario Notes</label>
+              <textarea id="input-verbal-notes" rows="3" oninput="updateVerbalNote(this.value)" placeholder="How did they diagnose duplicates, low-CPU latency, retries, and tradeoffs?" class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 resize-y transition"></textarea>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -179,6 +204,12 @@
               <div id="total-score-bar" class="h-full rounded-full bg-slate-500 transition-all duration-300" style="width: 0%"></div>
             </div>
             <p id="decision-reason" class="text-[11px] text-slate-400 mt-2.5 leading-relaxed">Score mandatory categories (A–E) to see recommendation.</p>
+          </div>
+
+          <!-- Verbal Scenario Score Indicator -->
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-400/20 mb-4 text-xs">
+            <span id="summary-verbal-lbl" class="font-semibold text-indigo-200">Verbal Scenario</span>
+            <span id="summary-verbal-val" class="font-mono font-bold text-indigo-300" dir="ltr">— / 4</span>
           </div>
 
           <!-- Mini Breakdown Grid -->
@@ -210,6 +241,16 @@
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/></svg>
               <span>Copy Markdown</span>
             </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+            <button type="button" onclick="exportJson()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-[11px] transition">
+              <span id="sidebar-export-json">Export JSON</span>
+            </button>
+            <label class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-[11px] cursor-pointer transition">
+              <span id="sidebar-import-json">Import JSON</span>
+              <input type="file" accept="application/json" onchange="importJson(event)" class="hidden" />
+            </label>
           </div>
 
           <p id="threshold-hint" class="text-[11px] text-slate-500 text-center mt-4 pt-3 border-t border-white/5 leading-relaxed">
@@ -295,10 +336,10 @@
 
   <script>
     /* =========================================================================
-     * Data Model: 9 Categories (Weights = 100%) with Bilingual Guides & Tooltips
+     * Data Model: 9 Categories (Weights = 100%) + Verbal Scenario Probe
      * ========================================================================= */
-    const STORAGE_KEY = 'dotnet_scorecard_state_v2';
-    const LANG_KEY = 'dotnet_scorecard_lang_v2';
+    const STORAGE_KEY = 'dotnet_scorecard_state_v3';
+    const LANG_KEY = 'dotnet_scorecard_lang_v3';
 
     const CATEGORIES = [
       {
@@ -483,17 +524,49 @@
       }
     ];
 
-    const PROBE_LEVELS = [
-      { id: 'l1', title: { en: 'Level 1 — Modeling & SOLID', fa: 'سطح ۱ — مدل‌سازی و SOLID' }, desc: { en: 'Entities, validation placement, Result vs. exceptions', fa: 'موجودیت‌ها، محل اعتبارسنجی، الگوی Result در برابر استثنا' }, allowNA: false },
-      { id: 'l2', title: { en: 'Level 2 — EF Core & SQL Server', fa: 'سطح ۲ — EF Core و SQL Server' }, desc: { en: 'Indexing & double-submit protection', fa: 'ایندکس‌گذاری و جلوگیری از ثبت تکراری' }, allowNA: false },
-      { id: 'l3', title: { en: 'Level 3 — Failure & Consistency', fa: 'سطح ۳ — خطا و سازگاری' }, desc: { en: 'Crash/timeout self-healing (Outbox / idempotency / reconciliation)', fa: 'خودترمیمی در برابر کرش و تایم‌اوت (Outbox / idempotency / تطبیق)' }, allowNA: false },
-      { id: 'l4', title: { en: 'Level 4 — History & AI Bonus', fa: 'سطح ۴ — تاریخچه و هوش مصنوعی (امتیازی)' }, desc: { en: 'Retroactive amendment audit + safe AI triage boundary', fa: 'ممیزی اصلاحیه عطف‌به‌ماسبق + مرز امن تریاژ هوش مصنوعی' }, allowNA: true }
+    const VERBAL_PROBES = [
+      {
+        title: { en: 'Timeouts / Retries → Idempotency & Partial Failure', fa: 'تایم‌اوت و Retry ← Idempotency و خطای ناقص' },
+        text: {
+          en: '"The partner API timed out after 5 seconds. Did the request succeed or fail—and how do you safely retry without double-charging?"',
+          fa: '«API شریک بعد از ۵ ثانیه تایم‌اوت داد. درخواست موفق بوده یا ناموفق؟ چطور بدون شارژ مضاعف، امن Retry می‌کنید؟»'
+        }
+      },
+      {
+        title: { en: 'Database / Queries → Indexing, Blocking & Isolation', fa: 'دیتابیس ← ایندکس، Blocking و Isolation Level' },
+        text: {
+          en: '"If you check SQL Server first, what are the top two things you look for on a table that\'s slowing down under concurrent writes?"',
+          fa: '«اگر اول سراغ SQL Server بروید، روی جدولی که زیر نوشتن همزمان کند شده دنبال چه دو موردی می‌گردید؟»'
+        }
+      },
+      {
+        title: { en: 'Low CPU + High Latency → ThreadPool & Async', fa: 'CPU پایین + تاخیر بالا ← ThreadPool و Async' },
+        text: {
+          en: '"CPU is at 25%, yet responses take 10 seconds. Where else is the bottleneck hiding in ASP.NET Core?"',
+          fa: '«CPU روی ۲۵ درصد است اما پاسخ‌ها ۱۰ ثانیه طول می‌کشند. گلوگاه احتمالی در ASP.NET Core کجاست؟»'
+        }
+      },
+      {
+        title: { en: 'Code Structure → SOLID (OCP / Strategy)', fa: 'ساختار کد ← SOLID (OCP / Strategy)' },
+        text: {
+          en: '"How do you keep this retry/reconciliation logic clean so adding a second partner next month doesn\'t turn into a giant switch statement?"',
+          fa: '«چطور منطق Retry و Reconciliation را تمیز نگه می‌دارید تا اضافه شدن شریک دوم تبدیل به یک switch بزرگ نشود؟»'
+        }
+      },
+      {
+        title: { en: 'Tradeoffs (Senior Filter) → Pragmatism', fa: 'تریدآف (فیلتر سنیور) ← عمل‌گرایی' },
+        text: {
+          en: '"If you only had two days to fix this—not a full rewrite—what would you ship first and what would you leave for later?"',
+          fa: '«اگر فقط دو روز برای حل این مشکل وقت داشتید (نه بازنویسی کامل)، اول چه چیزی را شیپ می‌کنید و چه چیزی را برای بعد می‌گذارید؟»'
+        },
+        highlight: true
+      }
     ];
 
     const UI_TEXT = {
       en: {
         appTitle: 'Senior .NET Interview Scorecard',
-        appSubtitle: 'Health',
+        appSubtitle: 'CHR.Health.Core / Financial & Partner Integrations',
         btnNew: 'New',
         sharedTitle: 'Viewing shared candidate snapshot',
         sharedDesc: 'Save a copy to your device to edit, or dismiss to return to your saved cards.',
@@ -519,10 +592,18 @@
         notesLbl: 'Notes',
         clearScore: 'Clear',
         notesPh: 'Evidence, war stories, tradeoffs mentioned...',
-        probeHeading: 'Master System Design Probe',
-        probeBadge: 'Optional • 20–25 min',
-        probeScenario: 'Claim/policy submission to external partner API → internal settlement → user notification.',
-        probeOpts: { weak: 'Weak', solid: 'Solid', strong: 'Strong', na: 'N/A' },
+        verbalTitle: 'Verbal Scenario Probe',
+        verbalSubtitle: '10–15 min • No Whiteboard • Troubleshooting & System Thinking',
+        verbalBadge: 'Read Out Loud',
+        verbalPrompt: '"Imagine we have a live endpoint where a user submits an insurance/financial request. Our backend validates it, writes a record to SQL Server, and calls a third-party partner API to finalize it. Last week, we noticed two problems in production: some requests are mysteriously <strong class=\'text-white\'>duplicated</strong> at the partner, and during peak hours our API latency spikes to <strong class=\'text-white\'>10 seconds</strong> even though CPU is low. Walk me through, out loud, how you would investigate both issues today—and what you\'d change so they stop happening."',
+        verbalProbesHeading: 'Follow-Up Probes & What to Listen For',
+        verbalGuideWeak: '<strong>1–2 (Weak):</strong> Jumps straight to rewriting in Kafka/microservices or blames the partner without mentioning logs, idempotency, or DB waits.',
+        verbalGuideSolid: '<strong>3 (Solid Senior):</strong> Separates diagnosis (correlation IDs, SQL waits/plans, thread-pool metrics) from fixes (idempotency keys, timeouts, async).',
+        verbalGuideStrong: '<strong>4 (Strong Hire):</strong> Weighs cost of fixes naturally—e.g., ships idempotency key + unique index + polling job this week before full Outbox.',
+        lblVerbalScore: 'Verbal Scenario Score (1–4)',
+        lblVerbalNotes: 'Verbal Scenario Notes',
+        phVerbalNotes: 'How did they diagnose duplicates, low-CPU latency, retries, and tradeoffs?',
+        summaryVerbalLbl: 'Verbal Scenario',
         summaryHeading: 'Live Debrief Summary',
         lblStrength: 'Top Strength',
         phStrength: 'Concrete strength or war story...',
@@ -532,6 +613,8 @@
         phFollowup: 'Optional probe if pairing...',
         btnShare: 'Copy Share Link',
         btnMd: 'Copy Markdown',
+        exportJson: 'Export JSON',
+        importJson: 'Import JSON',
         thresholdHint: 'Strong Yes: ≥ 3.20 & A–E ≥ 3 • Lean Yes: 2.70–3.19 • No: < 2.70 or any 1 in A–E',
         decision: {
           pending: 'Pending',
@@ -561,7 +644,7 @@
       },
       fa: {
         appTitle: 'کارت امتیازدهی مصاحبه سینیور دات‌نت',
-        appSubtitle: 'Health',
+        appSubtitle: 'CHR.Health.Core / Financial و یکپارچه‌سازی شرکا',
         btnNew: 'جدید',
         sharedTitle: 'در حال مشاهده نسخه اشتراکی کارجو',
         sharedDesc: 'برای ویرایش یک کپی روی دستگاه ذخیره کنید یا ببندید.',
@@ -587,10 +670,18 @@
         notesLbl: 'یادداشت‌ها',
         clearScore: 'پاک کردن',
         notesPh: 'شواهد، تجربیات واقعی، تریدآف‌های مطرح‌شده...',
-        probeHeading: 'سوال جامع طراحی سیستم',
-        probeBadge: 'اختیاری • ۲۰ تا ۲۵ دقیقه',
-        probeScenario: 'ثبت خسارت/بیمه‌نامه در API شریک ← تسویه مالی داخلی ← اطلاع‌رسانی به کاربر.',
-        probeOpts: { weak: 'ضعیف', solid: 'خوب', strong: 'قوی', na: 'ندارد' },
+        verbalTitle: 'سناریوی شفاهی (عیب‌یابی و تفکر سیستمی)',
+        verbalSubtitle: '۱۰ تا ۱۵ دقیقه • بدون وایت‌برد',
+        verbalBadge: 'روخوانی در مصاحبه',
+        verbalPrompt: '«فرض کنید یک اندپوینت لایو داریم که کاربر درخواست بیمه‌ای/مالی ثبت می‌کند. بک‌اند اعتبارسنجی می‌کند، رکورد را در SQL Server ذخیره می‌کند و برای نهایی‌سازی با API یک شریک ثالث تماس می‌گیرد. هفته پیش دو مشکل دیدیم: بعضی درخواست‌ها در سمت شریک <strong class=\'text-white\'>دوبار ثبت</strong> می‌شوند و در ساعات اوج، تاخیر API به <strong class=\'text-white\'>۱۰ ثانیه</strong> می‌رسد در حالی که CPU پایین است. شفاهی توضیح دهید امروز چطور هر دو مشکل را بررسی می‌کنید و چه تغییری می‌دهید تا تکرار نشوند؟»',
+        verbalProbesHeading: 'سوالات تکمیلی و نکات کلیدی برای ارزیابی',
+        verbalGuideWeak: '<strong>۱–۲ (ضعیف):</strong> بلافاصله سراغ بازنویسی با Kafka/میکروسرویس می‌رود یا تقصیر را گردن شریک می‌اندازد بدون اشاره به لاگ، Idempotency یا waitهای دیتابیس.',
+        verbalGuideSolid: '<strong>۳ (سنیور قابل قبول):</strong> عیب‌یابی (Correlation ID، پلن/waitهای SQL، متریک‌های ThreadPool) را از اصلاح (کلید Idempotency، تایم‌اوت، async) جدا می‌کند.',
+        verbalGuideStrong: '<strong>۴ (قوی):</strong> هزینه تغییرات را طبیعی می‌سنجد؛ مثلاً همین هفته کلید Idempotency + Unique Index + جاب Polling را می‌زند و Outbox کامل را برای بعد می‌گذارد.',
+        lblVerbalScore: 'امتیاز سناریوی شفاهی (۱ تا ۴)',
+        lblVerbalNotes: 'یادداشت‌های سناریوی شفاهی',
+        phVerbalNotes: 'چطور دوبار ثبت شدن، تاخیر با CPU پایین، Retry و تریدآف‌ها را تحلیل کرد؟',
+        summaryVerbalLbl: 'سناریوی شفاهی',
         summaryHeading: 'خلاصه زنده جلسه',
         lblStrength: 'نقطه قوت اصلی',
         phStrength: 'تجربه یا توانمندی برجسته...',
@@ -600,6 +691,8 @@
         phFollowup: 'برای جلسه تکمیلی/PR review...',
         btnShare: 'کپی لینک اشتراکی',
         btnMd: 'کپی Markdown',
+        exportJson: 'خروجی JSON',
+        importJson: 'ورودی JSON',
         thresholdHint: 'تایید قوی: ≥ ۳.۲۰ و A–E ≥ ۳ • تایید مشروط: ۲.۷۰–۳.۱۹ • رد: < ۲.۷۰ یا هر ۱ در A–E',
         decision: {
           pending: 'در انتظار امتیاز',
@@ -636,8 +729,6 @@
     let state = { candidates: [], activeId: null };
     let sharedCandidate = null;
     let isViewingShared = false;
-    let probeOpen = false;
-    let openGuides = {};
     let openNotes = {};
     let activeTooltipId = null;
     let tooltipPinned = false;
@@ -652,7 +743,8 @@
         date: today,
         scores: {},
         notes: {},
-        probe: {},
+        verbalScore: 0,
+        verbalNotes: '',
         topStrength: '',
         biggestRisk: '',
         followUp: ''
@@ -661,7 +753,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dotnet_scorecard_state_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.candidates) && parsed.candidates.length > 0) {
@@ -795,9 +887,23 @@
       for (let i = 1; i <= 4; i++) document.getElementById(`key-${i}`).textContent = t.keys[i - 1];
       document.getElementById('matrix-heading').textContent = t.matrixHeading;
       document.getElementById('matrix-sub').textContent = t.matrixSub;
-      document.getElementById('probe-heading').textContent = t.probeHeading;
-      document.getElementById('probe-badge').textContent = t.probeBadge;
-      document.getElementById('probe-scenario').textContent = t.probeScenario;
+
+      // Verbal Scenario static text
+      document.getElementById('verbal-title').textContent = t.verbalTitle;
+      document.getElementById('verbal-subtitle').textContent = t.verbalSubtitle;
+      document.getElementById('verbal-badge').textContent = t.verbalBadge;
+      document.getElementById('verbal-prompt').innerHTML = t.verbalPrompt;
+      document.getElementById('verbal-probes-heading').textContent = t.verbalProbesHeading;
+      document.getElementById('verbal-guide-weak').innerHTML = t.verbalGuideWeak;
+      document.getElementById('verbal-guide-solid').innerHTML = t.verbalGuideSolid;
+      document.getElementById('verbal-guide-strong').innerHTML = t.verbalGuideStrong;
+      document.getElementById('lbl-verbal-score').textContent = t.lblVerbalScore;
+      document.getElementById('btn-clear-verbal').textContent = t.clearScore;
+      document.getElementById('lbl-verbal-notes').textContent = t.lblVerbalNotes;
+      document.getElementById('input-verbal-notes').placeholder = t.phVerbalNotes;
+      document.getElementById('summary-verbal-lbl').textContent = t.summaryVerbalLbl;
+
+      // Summary sidebar
       document.getElementById('summary-heading').textContent = t.summaryHeading;
       document.getElementById('lbl-strength').textContent = t.lblStrength;
       document.getElementById('input-strength').placeholder = t.phStrength;
@@ -807,6 +913,8 @@
       document.getElementById('input-followup').placeholder = t.phFollowup;
       document.querySelector('#btn-share-link span').textContent = t.btnShare;
       document.querySelector('#btn-copy-md span').textContent = t.btnMd;
+      document.getElementById('sidebar-export-json').textContent = t.exportJson;
+      document.getElementById('sidebar-import-json').textContent = t.importJson;
       document.getElementById('threshold-hint').textContent = t.thresholdHint;
     }
 
@@ -831,11 +939,17 @@
       const t = UI_TEXT[lang];
       const list = document.getElementById('matrix-list');
 
+      const pillStyles = {
+        1: 'bg-gradient-to-b from-rose-500/30 to-rose-500/15 border-rose-400/80 text-rose-100 shadow-lg shadow-rose-500/25',
+        2: 'bg-gradient-to-b from-amber-500/30 to-amber-500/15 border-amber-400/80 text-amber-100 shadow-lg shadow-amber-500/20',
+        3: 'bg-gradient-to-b from-sky-500/30 to-sky-500/15 border-sky-400/80 text-sky-100 shadow-lg shadow-sky-500/25',
+        4: 'bg-gradient-to-b from-emerald-500/35 to-indigo-500/20 border-emerald-400/85 text-emerald-100 shadow-lg shadow-emerald-500/30'
+      };
+
       list.innerHTML = CATEGORIES.map(cat => {
         const score = Number(c.scores?.[cat.id] || 0);
         const note = c.notes?.[cat.id] || '';
         const weighted = score ? (score * cat.weight).toFixed(3) : '—';
-        const isGuideOpen = !!openGuides[cat.id];
         const isNoteOpen = !!openNotes[cat.id] || note.length > 0;
         const isTipActive = activeTooltipId === cat.id;
 
@@ -846,19 +960,16 @@
             ? 'bg-sky-500/15 text-sky-200 border-sky-500/25'
             : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/25';
 
-        const pillStyles = {
-          1: 'bg-gradient-to-b from-rose-500/30 to-rose-500/15 border-rose-400/80 text-rose-100 shadow-lg shadow-rose-500/25',
-          2: 'bg-gradient-to-b from-amber-500/30 to-amber-500/15 border-amber-400/80 text-amber-100 shadow-lg shadow-amber-500/20',
-          3: 'bg-gradient-to-b from-sky-500/30 to-sky-500/15 border-sky-400/80 text-sky-100 shadow-lg shadow-sky-500/25',
-          4: 'bg-gradient-to-b from-emerald-500/35 to-indigo-500/20 border-emerald-400/85 text-emerald-100 shadow-lg shadow-emerald-500/30'
-        };
-
         return `
           <article class="rounded-2xl bg-slate-900/70 backdrop-blur border border-white/10 hover:border-white/20 p-4 sm:p-5 shadow-xl shadow-black/20 transition">
             <!-- Header Row -->
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0 flex-1">
-                  <!-- Info Icon / Global Fixed Tooltip Trigger -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-white/10 text-white font-mono text-xs font-bold">${cat.id}</span>
+                  <h3 class="text-sm font-bold text-white">${escapeHtml(cat.title[lang])}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${tierCls}">${tierLabel}</span>
+                  <!-- Global Fixed Tooltip Trigger -->
                   <button
                     type="button"
                     data-tooltip-trigger="${cat.id}"
@@ -868,7 +979,7 @@
                     onfocus="showTooltip(this, '${cat.id}')"
                     onblur="hideTooltip()"
                     onclick="toggleTooltip(event, this, '${cat.id}')"
-                    class="w-5 h-5 rounded-full border flex items-center justify-center transition ${isTipActive ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-white/5 hover:bg-emerald-500/20 border-white/10 hover:border-emerald-400/40 text-slate-400 hover:text-emerald-300'}"
+                    class="w-5 h-5 rounded-full border flex items-center justify-center transition shrink-0 ${isTipActive ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-white/5 hover:bg-emerald-500/20 border-white/10 hover:border-emerald-400/40 text-slate-400 hover:text-emerald-300'}"
                   >
                     <span class="font-mono text-[10px] font-bold">i</span>
                   </button>
@@ -890,36 +1001,36 @@
               `).join('')}
             </div>
 
-            <!-- Controls Row: Collapsible Guide + Notes + Clear -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/5">
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleGuide('${cat.id}')" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-300 hover:text-indigo-200 transition">
-                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isGuideOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            <!-- Collapsible Interviewer Guide (<details>) -->
+            <details class="group mt-3.5 pt-3 border-t border-white/5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-[11px] font-semibold text-indigo-300 hover:text-indigo-200 transition">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
                   <span>${t.guideBtn}</span>
-                </button>
-                <button type="button" onclick="toggleNote('${cat.id}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
-                  <span>${t.notesLbl}${note ? ' •' : ''}</span>
-                </button>
+                </span>
+                <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                  <button type="button" onclick="toggleNote('${cat.id}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+                    <span>${t.notesLbl}${note ? ' •' : ''}</span>
+                  </button>
+                  ${score ? `<button type="button" onclick="setScore('${cat.id}', 0)" class="text-[11px] font-semibold text-slate-500 hover:text-rose-300 transition">${t.clearScore}</button>` : ''}
+                </div>
+              </summary>
+              <div class="mt-3 p-3.5 rounded-xl bg-slate-950/75 border border-indigo-400/20 space-y-2.5 text-xs">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-0.5">${t.subTopicsLbl}</p>
+                  <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.signals[lang])}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">${t.progQLbl}</p>
+                  <p class="text-slate-100 leading-relaxed">${escapeHtml(cat.question[lang])}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">${t.tradeoffLbl}</p>
+                  <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.tradeoff[lang])}</p>
+                </div>
               </div>
-              ${score ? `<button type="button" onclick="setScore('${cat.id}', 0)" class="text-[11px] font-semibold text-slate-500 hover:text-rose-300 transition">${t.clearScore}</button>` : ''}
-            </div>
-
-            <!-- Collapsible Interviewer Guide Window -->
-            <div class="${isGuideOpen ? 'block' : 'hidden'} mt-3 p-3.5 rounded-xl bg-slate-950/75 border border-indigo-400/20 space-y-2.5 text-xs">
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-0.5">${t.subTopicsLbl}</p>
-                <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.signals[lang])}</p>
-              </div>
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">${t.progQLbl}</p>
-                <p class="text-slate-100 leading-relaxed">${escapeHtml(cat.question[lang])}</p>
-              </div>
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">${t.tradeoffLbl}</p>
-                <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.tradeoff[lang])}</p>
-              </div>
-            </div>
+            </details>
 
             <!-- Notes Input -->
             <div class="${isNoteOpen ? 'block' : 'hidden'} mt-3">
@@ -930,35 +1041,30 @@
       }).join('');
     }
 
-    function renderProbe() {
+    function renderVerbalProbe() {
       const c = getCurrentCandidate();
-      const t = UI_TEXT[lang];
-      const body = document.getElementById('probe-body');
-      const chev = document.getElementById('probe-chevron');
-      body.classList.toggle('hidden', !probeOpen);
-      chev.classList.toggle('rotate-180', probeOpen);
+      const vScore = Number(c.verbalScore || 0);
 
-      body.innerHTML = PROBE_LEVELS.map(lvl => {
-        const val = c.probe?.[lvl.id] || '';
-        const opts = lvl.allowNA ? ['na', 'solid', 'strong'] : ['weak', 'solid', 'strong'];
-        const activeCls = {
-          weak: 'bg-rose-500/20 border-rose-400/60 text-rose-200',
-          solid: 'bg-sky-500/20 border-sky-400/60 text-sky-200',
-          strong: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200',
-          na: 'bg-slate-600/40 border-slate-400/60 text-white'
-        };
-        return `
-          <div class="p-3.5 rounded-xl bg-slate-950/65 border border-white/5">
-            <h4 class="text-xs font-bold text-white">${escapeHtml(lvl.title[lang])}</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(lvl.desc[lang])}</p>
-            <div class="grid grid-cols-3 gap-2 mt-3">
-              ${opts.map(opt => `
-                <button type="button" onclick="setProbe('${lvl.id}', '${opt}')" class="py-1.5 px-2 rounded-lg border text-[11px] font-bold transition ${val === opt ? activeCls[opt] : 'bg-white/[0.03] border-white/10 text-slate-400 hover:bg-white/10 hover:text-white'}">${t.probeOpts[opt]}</button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('verbal-probes-list').innerHTML = VERBAL_PROBES.map(p => `
+        <div class="py-2.5">
+          <div class="font-semibold ${p.highlight ? 'text-amber-300' : 'text-indigo-300'}">${escapeHtml(p.title[lang])}</div>
+          <p class="mt-1">${escapeHtml(p.text[lang])}</p>
+        </div>
+      `).join('');
+
+      const pillStyles = {
+        1: 'bg-gradient-to-b from-rose-500/30 to-rose-500/15 border-rose-400/80 text-rose-100 shadow-lg shadow-rose-500/25',
+        2: 'bg-gradient-to-b from-amber-500/30 to-amber-500/15 border-amber-400/80 text-amber-100 shadow-lg shadow-amber-500/20',
+        3: 'bg-gradient-to-b from-sky-500/30 to-sky-500/15 border-sky-400/80 text-sky-100 shadow-lg shadow-sky-500/25',
+        4: 'bg-gradient-to-b from-emerald-500/35 to-indigo-500/20 border-emerald-400/85 text-emerald-100 shadow-lg shadow-emerald-500/30'
+      };
+
+      document.getElementById('verbal-score-pills').innerHTML = [1, 2, 3, 4].map(n => `
+        <button type="button" onclick="setVerbalScore(${n})" class="h-11 sm:h-10 rounded-xl border text-sm font-bold font-mono transition active:scale-95 ${vScore === n ? pillStyles[n] : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'}">${n}</button>
+      `).join('');
+
+      document.getElementById('btn-clear-verbal').classList.toggle('hidden', !vScore);
+      document.getElementById('summary-verbal-val').textContent = vScore ? `${vScore} / 4` : '— / 4';
     }
 
     function renderSummary() {
@@ -979,6 +1085,9 @@
       badge.textContent = t.decision[m.decisionKey];
       badge.className = `px-2.5 py-1 rounded-full text-[11px] font-bold border ${m.badgeClass}`;
       document.getElementById('decision-reason').textContent = m.reason;
+
+      const vScore = Number(c.verbalScore || 0);
+      document.getElementById('summary-verbal-val').textContent = vScore ? `${vScore} / 4` : '— / 4';
 
       // Mobile Footer Sync
       document.getElementById('mobile-score-num').textContent = m.total.toFixed(2);
@@ -1004,6 +1113,7 @@
       document.getElementById('input-candidate-name').value = c.name || '';
       document.getElementById('input-interviewer').value = c.interviewer || '';
       document.getElementById('input-date').value = c.date || '';
+      document.getElementById('input-verbal-notes').value = c.verbalNotes || '';
       document.getElementById('input-strength').value = c.topStrength || '';
       document.getElementById('input-risk').value = c.biggestRisk || '';
       document.getElementById('input-followup').value = c.followUp || '';
@@ -1015,7 +1125,7 @@
       syncFormFields();
       renderTabs();
       renderMatrix();
-      renderProbe();
+      renderVerbalProbe();
       renderSummary();
     }
 
@@ -1064,16 +1174,32 @@
       if (!isViewingShared) saveState();
     }
 
-    function toggleGuide(catId) {
-      openGuides[catId] = !openGuides[catId];
-      renderMatrix();
-    }
-
     function toggleNote(catId) {
       openNotes[catId] = !openNotes[catId];
       renderMatrix();
     }
 
+    function setVerbalScore(val) {
+      const c = getCurrentCandidate();
+      if (val === 0 || c.verbalScore === val) {
+        c.verbalScore = 0;
+      } else {
+        c.verbalScore = val;
+      }
+      if (!isViewingShared) saveState();
+      renderVerbalProbe();
+      renderSummary();
+    }
+
+    function updateVerbalNote(val) {
+      const c = getCurrentCandidate();
+      c.verbalNotes = val;
+      if (!isViewingShared) saveState();
+    }
+
+    /* =========================================================================
+     * Global Viewport-Clamped Fixed Tooltip
+     * ========================================================================= */
     function positionGlobalTooltip(triggerEl, catId) {
       const cat = CATEGORIES.find(x => x.id === catId);
       const pop = document.getElementById('global-tooltip');
@@ -1090,15 +1216,12 @@
       const popW = pop.offsetWidth;
       const popH = pop.offsetHeight;
 
-      // Prefer above the trigger; flip below if not enough room
       let top = rect.top - popH - gap;
       if (top < margin) {
         top = rect.bottom + gap;
       }
-      // Clamp vertically strictly inside viewport
       top = Math.max(margin, Math.min(top, window.innerHeight - popH - margin));
 
-      // Center horizontally on trigger, then clamp strictly inside viewport
       let left = rect.left + (rect.width / 2) - (popW / 2);
       left = Math.max(margin, Math.min(left, window.innerWidth - popW - margin));
 
@@ -1152,23 +1275,6 @@
     window.addEventListener('resize', () => {
       if (activeTooltipId) hideTooltip(true);
     }, { passive: true });
-
-    function toggleProbe() {
-      probeOpen = !probeOpen;
-      renderProbe();
-    }
-
-    function setProbe(lvlId, val) {
-      const c = getCurrentCandidate();
-      if (!c.probe) c.probe = {};
-      if (c.probe[lvlId] === val) {
-        delete c.probe[lvlId];
-      } else {
-        c.probe[lvlId] = val;
-      }
-      if (!isViewingShared) saveState();
-      renderProbe();
-    }
 
     /* =========================================================================
      * Modals & Candidate CRUD
@@ -1228,7 +1334,8 @@
       const c = getCurrentCandidate();
       c.scores = {};
       c.notes = {};
-      c.probe = {};
+      c.verbalScore = 0;
+      c.verbalNotes = '';
       c.topStrength = '';
       c.biggestRisk = '';
       c.followUp = '';
@@ -1282,6 +1389,8 @@
       const c = getCurrentCandidate();
       const m = computeMetrics(c);
       const t = UI_TEXT[lang];
+      const vScore = Number(c.verbalScore || 0);
+      const vNotes = (c.verbalNotes || '').replace(/\n/g, ' ');
       const lines = [
         `# ${t.appTitle}`,
         `**${t.lblCandidate}:** ${c.name || '—'} | **${t.lblInterviewer}:** ${c.interviewer || '—'} | **${t.lblDate}:** ${c.date || '—'}`,
@@ -1295,6 +1404,10 @@
           const note = (c.notes?.[cat.id] || '').replace(/\n/g, ' ');
           return `| **${cat.id}** | ${cat.title[lang]} | ${(cat.weight * 100)}% | ${s || '—'} | ${w} | ${note} |`;
         }),
+        '',
+        `### ${t.verbalTitle}`,
+        `**${t.lblVerbalScore}:** ${vScore ? `${vScore} / 4` : '—'}`,
+        `**${t.lblVerbalNotes}:** ${vNotes || '—'}`,
         '',
         `**${t.lblStrength}:** ${c.topStrength || '—'}`,
         `**${t.lblRisk}:** ${c.biggestRisk || '—'}`,
