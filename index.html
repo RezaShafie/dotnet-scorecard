@@ -2,1702 +2,1319 @@
 <html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Senior .NET Interview Scorecard</title>
-
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter, Vazirmatn, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            obsidian: '#0B0F17',
-            surface: '#121826',
-            elevated: '#182032',
-          },
           fontFamily: {
-            en: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            fa: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            fa: ['Vazirmatn', 'Tahoma', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
-        },
-      },
+          colors: {
+            obsidian: '#0B0F17',
+          }
+        }
+      }
     };
   </script>
-
-  <style>
-    :root {
-      color-scheme: dark;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-      background-color: #0B0F17;
-    }
-
-    body {
-      background-color: #0B0F17;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(99, 102, 241, 0.08), transparent);
-      color: #F1F5F9;
-      min-height: 100vh;
-    }
-
-    html[lang="en"] body {
-      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    }
-
-    html[lang="fa"] body {
-      font-family: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
-      letter-spacing: 0;
-    }
-
-    .font-num {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    /* Glassmorphic Card */
-    .glass-card {
-      background: linear-gradient(180deg, rgba(24, 32, 50, 0.72) 0%, rgba(18, 24, 38, 0.88) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-
-    .glass-bar {
-      background: rgba(11, 15, 23, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    /* Hide scrollbars cleanly */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Smooth accordion / drawer transitions */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-      opacity: 0;
-    }
-    .accordion-content.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-
-    /* Score Pill Active Glows */
-    .pill-1-active {
-      background: linear-gradient(180deg, rgba(244, 63, 94, 0.28), rgba(244, 63, 94, 0.14));
-      border-color: rgba(244, 63, 94, 0.75);
-      color: #FECDD3;
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25), 0 6px 20px -6px rgba(244, 63, 94, 0.55);
-    }
-    .pill-2-active {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.28), rgba(245, 158, 11, 0.14));
-      border-color: rgba(245, 158, 11, 0.75);
-      color: #FDE68A;
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 6px 20px -6px rgba(245, 158, 11, 0.55);
-    }
-    .pill-3-active {
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.28), rgba(14, 165, 233, 0.14));
-      border-color: rgba(14, 165, 233, 0.75);
-      color: #BAE6FD;
-      box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.25), 0 6px 20px -6px rgba(14, 165, 233, 0.55);
-    }
-    .pill-4-active {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.30), rgba(139, 92, 246, 0.18));
-      border-color: rgba(52, 211, 153, 0.85);
-      color: #A7F3D0;
-      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.3), 0 6px 22px -6px rgba(16, 185, 129, 0.65);
-    }
-
-    /* Subtle SVG ring transition */
-    .ring-progress {
-      transition: stroke-dashoffset 0.38s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.28s ease;
-    }
-
-    /* Input refinement */
-    .field-input {
-      background-color: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    }
-    .field-input:focus {
-      outline: none;
-      border-color: rgba(52, 211, 153, 0.55);
-      background-color: rgba(12, 18, 30, 0.95);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
-    }
-  </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-36">
+<body class="bg-[#0B0F17] text-slate-100 antialiased min-h-screen pb-28 lg:pb-12 font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Ambient radial glow -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[72rem] h-[28rem] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+    <div class="absolute top-20 -right-32 w-[36rem] h-[24rem] rounded-full bg-indigo-500/10 blur-[100px]"></div>
+  </div>
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-30 glass-bar border-b border-white/[0.07]">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
-      <!-- Brand / Title -->
-      <div class="min-w-0 flex items-center gap-2.5">
-        <div class="h-8 w-8 rounded-xl bg-gradient-to-br from-emerald-400/20 to-indigo-500/20 border border-white/10 flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-          </svg>
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#0B0F17]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 py-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-indigo-500/20 border border-white/15 flex items-center justify-center shrink-0 text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="app-title" class="text-sm sm:text-base font-bold text-white truncate">Senior .NET Interview Scorecard</h1>
+            <p id="app-subtitle" class="text-[11px] sm:text-xs text-slate-400 truncate">Charisma Health</p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 id="ui-app-title" class="text-sm font-bold tracking-tight text-white truncate">Senior .NET Scorecard</h1>
-          <p id="ui-app-subtitle" class="text-[11px] text-slate-400 truncate">Offline-ready &bull; Local autosave</p>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- EN / FA Toggle -->
+          <div class="inline-flex p-0.5 rounded-xl bg-white/5 border border-white/10">
+            <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">EN</button>
+            <button id="lang-fa" type="button" onclick="setLanguage('fa')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">فارسی</button>
+          </div>
+          <!-- New Candidate -->
+          <button type="button" onclick="openNewCandidateModal()" title="New Candidate" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            <span id="btn-new-label" class="hidden sm:inline">New</span>
+          </button>
+          <!-- Menu / Backup -->
+          <button type="button" onclick="openMenuModal()" title="Options & Backup" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Right Controls: Language Toggle + Candidates Drawer + Menu -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Bilingual Toggle EN | فارسی -->
-        <div class="inline-flex items-center p-0.5 rounded-xl bg-white/[0.05] border border-white/10" role="group" aria-label="Language switch">
-          <button id="lang-en" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold transition">EN</button>
-          <button id="lang-fa" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold transition">فارسی</button>
-        </div>
-
-        <!-- New Candidate -->
-        <button
-          id="btn-new-card"
-          type="button"
-          class="inline-flex items-center justify-center h-8 w-8 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 transition shadow-lg shadow-emerald-500/20"
-          aria-label="New candidate"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-        </button>
-
-        <!-- Actions Drawer Toggle -->
-        <button
-          id="btn-menu-toggle"
-          type="button"
-          class="inline-flex items-center justify-center h-8 w-8 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 active:scale-95 transition"
-          aria-label="Menu"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Candidate Card Switcher Strip -->
-    <div class="max-w-2xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="candidate-tabs">
-      <!-- Populated by JS -->
+      <!-- Candidate Switcher Strip -->
+      <div id="candidate-tabs" class="flex items-center gap-2 pb-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
-
-    <!-- Shared / Read-Only Link Banner -->
-    <div id="shared-banner" class="hidden rounded-2xl border border-sky-400/30 bg-sky-500/10 p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
-      <div class="flex items-start gap-2.5 flex-1 min-w-0">
-        <span class="mt-0.5 h-6 w-6 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-          </svg>
-        </span>
-        <div class="min-w-0">
-          <p id="ui-shared-title" class="text-xs font-bold text-sky-200">Viewing Shared Scorecard</p>
-          <p id="ui-shared-desc" class="text-[11px] text-sky-200/75 mt-0.5 leading-relaxed">Opened from a share link. Save a copy to keep it in your local cards.</p>
+  <!-- Shared Link Banner -->
+  <div id="shared-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-sky-500/10 border border-sky-400/30 backdrop-blur">
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+        </div>
+        <div>
+          <p id="shared-banner-title" class="text-xs font-bold text-sky-100">Viewing shared candidate snapshot</p>
+          <p id="shared-banner-desc" class="text-[11px] text-sky-200/80 mt-0.5">Save it to your device to keep editing, or dismiss to return to your saved cards.</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-save-shared-copy" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-400 text-slate-950 hover:bg-sky-300 active:scale-95 transition">
-          Save Copy
-        </button>
-        <button id="btn-dismiss-shared" type="button" class="p-1.5 rounded-lg text-sky-200/70 hover:text-white hover:bg-white/10 transition" aria-label="Dismiss">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Candidate Metadata Card -->
-    <section class="glass-card rounded-2xl p-4 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <h2 id="ui-meta-heading" class="text-xs font-bold uppercase tracking-wider text-slate-400">Candidate Details</h2>
-        <div class="flex items-center gap-1.5">
-          <button id="btn-rename-card" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-300 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.06] active:scale-95 transition">
-            Rename
-          </button>
-          <button id="btn-delete-card" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 active:scale-95 transition">
-            Delete
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="field-candidate" id="lbl-candidate" class="block text-[11px] font-medium text-slate-400 mb-1.5">Candidate Name</label>
-          <input id="field-candidate" type="text" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
-        </div>
-        <div>
-          <label for="field-interviewer" id="lbl-interviewer" class="block text-[11px] font-medium text-slate-400 mb-1.5">Interviewer</label>
-          <input id="field-interviewer" type="text" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
-        </div>
-        <div>
-          <label for="field-date" id="lbl-date" class="block text-[11px] font-medium text-slate-400 mb-1.5">Interview Date</label>
-          <input id="field-date" type="date" class="field-input font-num w-full rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        </div>
-        <div>
-          <label for="field-role" id="lbl-role" class="block text-[11px] font-medium text-slate-400 mb-1.5">Role / Team</label>
-          <input id="field-role" type="text" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
-        </div>
-      </div>
-
-      <!-- Compact Scoring Key Legend -->
-      <div class="pt-3 border-t border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <div class="flex items-center gap-2 rounded-xl bg-rose-500/[0.08] border border-rose-500/20 px-2.5 py-1.5">
-          <span class="font-num text-xs font-bold text-rose-300">1</span>
-          <span id="ui-key-1" class="text-[11px] font-medium text-rose-200/90 truncate">Red Flag</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-amber-500/[0.08] border border-amber-500/20 px-2.5 py-1.5">
-          <span class="font-num text-xs font-bold text-amber-300">2</span>
-          <span id="ui-key-2" class="text-[11px] font-medium text-amber-200/90 truncate">Textbook / Jr</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-sky-500/[0.08] border border-sky-500/20 px-2.5 py-1.5">
-          <span class="font-num text-xs font-bold text-sky-300">3</span>
-          <span id="ui-key-3" class="text-[11px] font-medium text-sky-200/90 truncate">Solid Senior</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20 px-2.5 py-1.5">
-          <span class="font-num text-xs font-bold text-emerald-300">4</span>
-          <span id="ui-key-4" class="text-[11px] font-medium text-emerald-200/90 truncate">Bar-Raiser</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Evaluation Matrix Section -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between px-1">
-        <div>
-          <h2 id="ui-matrix-heading" class="text-sm font-bold text-white">Evaluation Matrix</h2>
-          <p id="ui-matrix-sub" class="text-[11px] text-slate-400 mt-0.5">Tap 1–4 per area &bull; Mandatory A–E (75%)</p>
-        </div>
-        <span id="scored-count" class="font-num text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-slate-300">
-          0 / 9
-        </span>
-      </div>
-
-      <div id="matrix-container" class="space-y-3">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- Collapsible Master System Design Probe -->
-    <section class="glass-card rounded-2xl overflow-hidden">
-      <button
-        id="btn-toggle-probe"
-        type="button"
-        class="w-full p-4 flex items-center justify-between gap-3 text-start hover:bg-white/[0.02] transition"
-        aria-expanded="false"
-      >
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 id="ui-probe-heading" class="text-sm font-bold text-white">Master System Design Probe</h2>
-            <span id="ui-probe-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/20">Optional</span>
-          </div>
-          <p id="ui-probe-desc" class="text-xs text-slate-400 mt-1 leading-relaxed">
-            Submit health insurance claim/policy to external partner API &rarr; settle financial record &rarr; notify user.
-          </p>
-        </div>
-        <svg id="probe-chevron" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-        </svg>
-      </button>
-
-      <div id="probe-accordion" class="accordion-content">
-        <div class="accordion-inner">
-          <div id="probe-container" class="px-4 pb-4 space-y-2.5 border-t border-white/[0.06] pt-3">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Debrief Summary & Notes -->
-    <section class="glass-card rounded-2xl p-4 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <h2 id="ui-summary-heading" class="text-sm font-bold text-white">Debrief Summary</h2>
-        <span id="summary-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border border-white/10 bg-white/[0.05] text-slate-300">
-          Pending
-        </span>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label for="field-strength" id="lbl-strength" class="block text-[11px] font-medium text-slate-400 mb-1.5">Top Strengths</label>
-          <textarea id="field-strength" rows="2" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 resize-y"></textarea>
-        </div>
-        <div>
-          <label for="field-risk" id="lbl-risk" class="block text-[11px] font-medium text-slate-400 mb-1.5">Biggest Risk / Tradeoff Concern</label>
-          <textarea id="field-risk" rows="2" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 resize-y"></textarea>
-        </div>
-        <div>
-          <label for="field-followup" id="lbl-followup" class="block text-[11px] font-medium text-slate-400 mb-1.5">Follow-Up Question</label>
-          <textarea id="field-followup" rows="2" class="field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 resize-y"></textarea>
-        </div>
-      </div>
-
-      <!-- Primary Inline Share Actions -->
-      <div class="pt-3 border-t border-white/[0.06] grid grid-cols-2 gap-2.5">
-        <button id="btn-copy-link-inline" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 active:scale-95 transition">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-          </svg>
-          <span id="ui-btn-share-inline">Copy Share Link</span>
-        </button>
-
-        <button id="btn-copy-md-inline" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10 active:scale-95 transition">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
-          </svg>
-          <span id="ui-btn-md-inline">Copy Markdown</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Threshold Legend -->
-    <p id="ui-threshold-note" class="text-center text-[11px] text-slate-500 leading-relaxed px-2 pb-2"></p>
-  </main>
-
-  <!-- Sticky Frosted-Glass Summary Footer -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-white/[0.08] shadow-[0_-12px_36px_rgba(0,0,0,0.55)]">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Progress Ring + Score + Decision -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="relative h-12 w-12 shrink-0 flex items-center justify-center">
-          <svg class="h-12 w-12 -rotate-90" viewBox="0 0 44 44">
-            <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3.5" />
-            <circle
-              id="footer-ring"
-              class="ring-progress"
-              cx="22" cy="22" r="18"
-              fill="none"
-              stroke="#64748B"
-              stroke-width="3.5"
-              stroke-linecap="round"
-              stroke-dasharray="113.097"
-              stroke-dashoffset="113.097"
-            />
-          </svg>
-          <span id="footer-score" class="font-num absolute text-[13px] font-bold text-white">0.00</span>
-        </div>
-        <div class="min-w-0">
-          <div id="footer-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border border-white/10 bg-white/[0.05] text-slate-300 truncate">
-            Pending
-          </div>
-          <div id="footer-sub" class="text-[11px] text-slate-400 mt-1 truncate">0 / 9 scored</div>
-        </div>
-      </div>
-
-      <!-- Footer Action Buttons -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="btn-copy-md"
-          type="button"
-          class="px-3 py-2.5 rounded-xl text-xs font-bold bg-white/[0.07] hover:bg-white/[0.14] text-slate-100 border border-white/10 active:scale-95 transition"
-        >
-          MD
-        </button>
-        <button
-          id="btn-copy-link"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-lg shadow-emerald-500/20 active:scale-95 transition"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-          </svg>
-          <span id="ui-btn-share-footer">Share</span>
-        </button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Actions Sheet Modal (JSON Export/Import & Reset) -->
-  <div id="menu-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl glass-card p-4 space-y-3">
-      <div class="flex items-center justify-between pb-1">
-        <h3 id="ui-menu-title" class="text-sm font-bold text-white">Backup &amp; Actions</h3>
-        <button id="btn-close-menu" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="space-y-2">
-        <button id="btn-export-json" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.07] text-sm font-medium text-slate-100 transition">
-          <span id="ui-export-json">Export All Cards (JSON)</span>
-          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-          </svg>
-        </button>
-
-        <label class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.07] text-sm font-medium text-slate-100 transition cursor-pointer">
-          <span id="ui-import-json">Import Cards (JSON)</span>
-          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-          </svg>
-          <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
-        </label>
-
-        <button id="btn-reset-scores" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-sm font-medium text-rose-300 transition">
-          <span id="ui-clear-scores">Clear Active Card Scores</span>
-          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-          </svg>
-        </button>
+        <button id="btn-save-shared" type="button" onclick="saveSharedToLocal()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">Save Copy</button>
+        <button id="btn-dismiss-shared" type="button" onclick="dismissSharedBanner()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs transition">Dismiss</button>
       </div>
     </div>
   </div>
 
-  <!-- Custom Confirm / Prompt Modal -->
-  <div id="dialog-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl glass-card p-5 space-y-4">
-      <div class="space-y-1">
-        <h3 id="dialog-title" class="text-sm font-bold text-white"></h3>
-        <p id="dialog-message" class="text-xs text-slate-400 leading-relaxed"></p>
+  <!-- Main Responsive Dashboard -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (8/12): Candidate Info + Matrix + System Design Probe -->
+      <div class="lg:col-span-8 space-y-5 min-w-0">
+
+        <!-- Candidate Metadata Card -->
+        <section class="rounded-2xl bg-slate-900/70 backdrop-blur border border-white/10 p-5 shadow-xl shadow-black/20">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 id="meta-heading" class="text-xs font-bold uppercase tracking-wider text-slate-400">Candidate Details</h2>
+            <button id="btn-delete-candidate" type="button" onclick="openDeleteModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 transition">Delete</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label id="lbl-candidate-name" for="input-candidate-name" class="block text-[11px] font-semibold text-slate-400 mb-1.5">Candidate Name</label>
+              <input id="input-candidate-name" type="text" oninput="updateField('name', this.value)" placeholder="e.g. Ali Rezaei" class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20 transition" />
+            </div>
+            <div>
+              <label id="lbl-interviewer" for="input-interviewer" class="block text-[11px] font-semibold text-slate-400 mb-1.5">Interviewer</label>
+              <input id="input-interviewer" type="text" oninput="updateField('interviewer', this.value)" placeholder="Reza Shafie" class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20 transition" />
+            </div>
+            <div>
+              <label id="lbl-date" for="input-date" class="block text-[11px] font-semibold text-slate-400 mb-1.5">Date</label>
+              <input id="input-date" type="date" oninput="updateField('date', this.value)" class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20 transition font-mono" />
+            </div>
+          </div>
+
+          <!-- Scoring Key Legend -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-4 border-t border-white/5 text-[11px] font-semibold">
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-200"><span class="font-mono font-bold">1</span><span id="key-1">Red Flag</span></div>
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200"><span class="font-mono font-bold">2</span><span id="key-2">Textbook</span></div>
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-200"><span class="font-mono font-bold">3</span><span id="key-3">Solid Senior</span></div>
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-200"><span class="font-mono font-bold">4</span><span id="key-4">Bar-Raiser</span></div>
+          </div>
+        </section>
+
+        <!-- Evaluation Matrix Header -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div>
+            <h2 id="matrix-heading" class="text-sm sm:text-base font-bold text-white">Evaluation Matrix</h2>
+            <p id="matrix-sub" class="text-xs text-slate-400">Tap the info icon for quick signals or expand each guide for progressive questions.</p>
+          </div>
+          <span id="scored-count-chip" class="px-3 py-1 rounded-full text-[11px] font-bold font-mono bg-white/5 border border-white/10 text-slate-300 shrink-0">0 / 9</span>
+        </div>
+
+        <!-- Category Cards (A-I) -->
+        <div id="matrix-list" class="space-y-3.5"></div>
+
+        <!-- Master System Design Probe -->
+        <section class="rounded-2xl bg-slate-900/70 backdrop-blur border border-white/10 overflow-hidden shadow-xl shadow-black/20">
+          <button type="button" onclick="toggleProbe()" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-start hover:bg-white/[0.03] transition">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="probe-heading" class="text-sm sm:text-base font-bold text-white">Master System Design Probe</h2>
+                <span id="probe-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Optional • 20–25 min</span>
+              </div>
+              <p id="probe-scenario" class="text-xs text-slate-400 mt-1">Claim/policy submission to external partner API → internal settlement → user notification.</p>
+            </div>
+            <svg id="probe-chevron" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="probe-body" class="hidden px-5 pb-5 pt-2 border-t border-white/5 space-y-3"></div>
+        </section>
       </div>
-      <input id="dialog-input" type="text" class="hidden field-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" />
-      <div class="flex items-center justify-end gap-2">
-        <button id="dialog-cancel" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-slate-200 hover:bg-white/[0.12] transition"></button>
-        <button id="dialog-confirm" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition"></button>
+
+      <!-- Right Column (4/12): Sticky Live Debrief Summary Sidebar -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5 min-w-0">
+        <section class="rounded-2xl bg-slate-900/75 backdrop-blur-xl border border-white/10 p-5 shadow-2xl shadow-black/30">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 id="summary-heading" class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Debrief Summary</h2>
+            <span id="decision-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold border bg-white/5 border-white/10 text-slate-300">Pending</span>
+          </div>
+
+          <!-- Score Hero + Progress Bar -->
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-white/5 mb-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="flex items-baseline gap-1.5 font-mono" dir="ltr">
+                <span id="total-score-num" class="text-3xl font-extrabold text-white tabular-nums">0.00</span>
+                <span class="text-sm font-semibold text-slate-500">/ 4.00</span>
+              </div>
+              <span id="summary-progress-text" class="text-[11px] font-mono text-slate-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden mt-3">
+              <div id="total-score-bar" class="h-full rounded-full bg-slate-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="decision-reason" class="text-[11px] text-slate-400 mt-2.5 leading-relaxed">Score mandatory categories (A–E) to see recommendation.</p>
+          </div>
+
+          <!-- Mini Breakdown Grid -->
+          <div id="breakdown-grid" class="grid grid-cols-3 gap-1.5 mb-4"></div>
+
+          <!-- Debrief Notes -->
+          <div class="space-y-3 mb-5">
+            <div>
+              <label id="lbl-strength" for="input-strength" class="block text-[11px] font-semibold text-slate-400 mb-1">Top Strength</label>
+              <textarea id="input-strength" rows="2" oninput="updateField('topStrength', this.value)" placeholder="Concrete strength or war story..." class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20 resize-y transition"></textarea>
+            </div>
+            <div>
+              <label id="lbl-risk" for="input-risk" class="block text-[11px] font-semibold text-slate-400 mb-1">Biggest Risk / Tradeoff Concern</label>
+              <textarea id="input-risk" rows="2" oninput="updateField('biggestRisk', this.value)" placeholder="Missing guardrails, over-engineering..." class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-400/60 focus:ring-2 focus:ring-rose-500/20 resize-y transition"></textarea>
+            </div>
+            <div>
+              <label id="lbl-followup" for="input-followup" class="block text-[11px] font-semibold text-slate-400 mb-1">Follow-up Question</label>
+              <textarea id="input-followup" rows="2" oninput="updateField('followUp', this.value)" placeholder="Optional probe if pairing..." class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/20 resize-y transition"></textarea>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-share-link" type="button" onclick="copyShareLink()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition active:scale-95">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+              <span>Copy Share Link</span>
+            </button>
+            <button id="btn-copy-md" type="button" onclick="copyMarkdown()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 font-bold text-xs transition active:scale-95">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/></svg>
+              <span>Copy Markdown</span>
+            </button>
+          </div>
+
+          <p id="threshold-hint" class="text-[11px] text-slate-500 text-center mt-4 pt-3 border-t border-white/5 leading-relaxed">
+            Strong Yes: ≥ 3.20 &amp; A–E ≥ 3 • Lean Yes: 2.70–3.19 • No: &lt; 2.70 or any 1 in A–E
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Footer Bar (Hidden on Desktop) -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B0F17]/90 backdrop-blur-xl border-t border-white/10 shadow-2xl">
+    <div class="px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 font-mono" dir="ltr">
+          <span id="mobile-score-num" class="text-xl font-extrabold text-white tabular-nums">0.00</span>
+          <span id="mobile-decision-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold border bg-white/5 border-white/10 text-slate-300 font-sans">Pending</span>
+        </div>
+        <p id="mobile-score-sub" class="text-[10px] text-slate-400 truncate mt-0.5">0 / 9 scored</p>
       </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs active:scale-95 transition">Share Link</button>
+        <button type="button" onclick="copyMarkdown()" class="px-3 py-2 rounded-xl bg-white/10 text-white font-bold text-xs border border-white/10 active:scale-95 transition">MD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Candidate Modal -->
+  <div id="modal-new" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-white/15 p-5 shadow-2xl space-y-4">
+      <h3 id="modal-new-title" class="text-base font-bold text-white">New Candidate Card</h3>
+      <input id="new-candidate-input" type="text" placeholder="Candidate full name..." class="w-full rounded-xl bg-slate-950 border border-white/10 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/60" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModals()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 transition" id="btn-cancel-new">Cancel</button>
+        <button type="button" onclick="confirmNewCandidate()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition" id="btn-create-new">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="modal-delete" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-white/15 p-5 shadow-2xl space-y-4">
+      <h3 id="modal-del-title" class="text-base font-bold text-white">Delete Candidate?</h3>
+      <p id="modal-del-desc" class="text-xs text-slate-400 leading-relaxed">This removes the selected candidate scorecard from your browser storage.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModals()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 transition" id="btn-cancel-del">Cancel</button>
+        <button type="button" onclick="confirmDeleteCandidate()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white transition" id="btn-confirm-del">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu & JSON Backup Modal -->
+  <div id="modal-menu" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-white/15 p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between mb-1">
+        <h3 id="modal-menu-title" class="text-base font-bold text-white">Options &amp; Backup</h3>
+        <button type="button" onclick="closeModals()" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <button type="button" onclick="exportJson()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-100 transition">
+        <span id="lbl-export-json">Export JSON Backup</span>
+        <span class="text-slate-400 font-mono">.json</span>
+      </button>
+      <label class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-100 cursor-pointer transition">
+        <span id="lbl-import-json">Import JSON Backup</span>
+        <span class="text-emerald-400 font-mono">↑</span>
+        <input type="file" accept="application/json" onchange="importJson(event)" class="hidden" />
+      </label>
+      <button type="button" onclick="resetScoresForCurrent()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-xs font-semibold text-rose-200 transition">
+        <span id="lbl-reset-scores">Reset Current Candidate Scores</span>
+        <span>↺</span>
+      </button>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-200">
-    <div class="px-4 py-2 rounded-full bg-slate-900/95 border border-white/15 text-xs font-semibold text-white shadow-2xl flex items-center gap-2 whitespace-nowrap backdrop-blur-md">
-      <span id="toast-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
-      <span id="toast-text"></span>
-    </div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-200 flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800 border border-white/15 text-xs font-semibold text-white shadow-2xl">
+    <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Saved</span>
   </div>
 
   <script>
     /* =========================================================================
-     * Storage Keys & Bilingual Dictionaries (EN / FA)
+     * Data Model: 9 Categories (Weights = 100%) with Bilingual Guides & Tooltips
      * ========================================================================= */
-    const STORAGE_KEY = 'senior_dotnet_scorecards_v2';
-    const ACTIVE_KEY = 'senior_dotnet_active_card_v2';
-    const LANG_KEY = 'senior_dotnet_lang_v2';
-
-    const I18N = {
-      en: {
-        appTitle: 'Senior .NET Scorecard',
-        appSubtitle: 'Offline-ready • Local autosave',
-        sharedTitle: 'Viewing Shared Scorecard',
-        sharedDesc: 'Opened from a share link. Save a copy to keep it in your local cards.',
-        saveCopy: 'Save Copy',
-        metaHeading: 'Candidate Details',
-        rename: 'Rename',
-        delete: 'Delete',
-        lblCandidate: 'Candidate Name',
-        phCandidate: 'e.g., Ali Rezaei',
-        lblInterviewer: 'Interviewer',
-        defaultInterviewer: 'Reza Shafie',
-        lblDate: 'Interview Date',
-        lblRole: 'Role / Team',
-        defaultRole: 'CHR.Health.Core / Financial & Partner Integrations',
-        key1: 'Red Flag',
-        key2: 'Textbook / Jr',
-        key3: 'Solid Senior',
-        key4: 'Bar-Raiser',
-        matrixHeading: 'Evaluation Matrix',
-        matrixSub: 'Tap 1–4 per area • Mandatory A–E (75%)',
-        scoredFmt: (n, t) => `${n} / ${t} scored`,
-        addNotes: 'Add notes / evidence',
-        hasNotes: 'Notes (saved)',
-        phNotes: 'Evidence, concrete examples, tradeoffs mentioned...',
-        clear: 'Clear',
-        wtPrefix: 'Wt',
-        probeHeading: 'Master System Design Probe',
-        probeBadge: 'Optional',
-        probeDesc: 'Submit health insurance claim/policy to external partner API → settle financial record → notify user.',
-        summaryHeading: 'Debrief Summary',
-        lblStrength: 'Top Strengths',
-        phStrength: 'Concrete engineering depth, tradeoff awareness, or standout war story...',
-        lblRisk: 'Biggest Risk / Tradeoff Concern',
-        phRisk: 'Gaps, over-engineering tendencies, or areas to probe further...',
-        lblFollowup: 'Follow-Up Question',
-        phFollowup: 'Topic for a 30-min pairing or PR-review follow-up...',
-        btnShareInline: 'Copy Share Link',
-        btnMdInline: 'Copy Markdown',
-        btnShareFooter: 'Share',
-        menuTitle: 'Backup & Actions',
-        exportJson: 'Export All Cards (JSON)',
-        importJson: 'Import Cards (JSON)',
-        clearScores: 'Clear Active Card Scores',
-        cancel: 'Cancel',
-        confirm: 'Confirm',
-        newCardTitle: 'New Candidate Card',
-        newCardMsg: 'Enter the candidate name to start a fresh scorecard.',
-        newCardBtn: 'Create Card',
-        renameTitle: 'Rename Candidate',
-        renameMsg: 'Update the display name for this scorecard card.',
-        renameBtn: 'Save Name',
-        deleteTitle: 'Delete Scorecard?',
-        deleteMsg: (name) => `Remove "${name}" from this device?`,
-        clearTitle: 'Clear Scores?',
-        clearMsg: 'Reset all A–I scores and probe selections for the active card?',
-        thresholdNote: 'Strong Yes: ≥ 3.20 & no < 3 in A–E  •  Lean Yes: 2.70–3.19 (no 1 in A–E)  •  No Hire: < 2.70 or any 1 in A–E',
-        tiers: {
-          mandatory: 'Mandatory',
-          nice: 'Strong Nice-to-Have',
-          bonus: 'JD Bonus',
-        },
-        probeOpts: { Weak: 'Weak', Solid: 'Solid', Strong: 'Strong', 'N/A': 'N/A' },
-        decisions: {
-          pending: 'Pending',
-          inProgress: (n) => `In Progress (${n}/9)`,
-          strongYes: 'Strong Yes / Hire',
-          strongYesShort: 'Strong Yes',
-          leanYes: 'Lean Yes / Follow-up',
-          leanYesShort: 'Lean Yes',
-          leanYesGap: 'Lean Yes (gap in A–E)',
-          noHire: 'No Hire',
-          noHireOne: 'No Hire (1 in A–E)',
-        },
-        toasts: {
-          created: 'Created new candidate card',
-          renamed: 'Card renamed',
-          deleted: 'Card deleted',
-          savedCopy: 'Saved copy to your cards!',
-          linkCopied: 'Shareable link copied!',
-          mdCopied: 'Markdown summary copied!',
-          copyFailed: 'Copy failed — try manually',
-          exported: 'Exported JSON backup',
-          imported: (n) => `Imported ${n} card(s)`,
-          invalidJson: 'Invalid JSON file',
-          noValidCards: 'No valid cards found',
-          cleared: 'Scores cleared',
-          invalidLink: 'Invalid share link data',
-        },
-        md: {
-          title: 'Senior .NET Developer — Interview Scorecard',
-          candidate: 'Candidate',
-          date: 'Date',
-          interviewer: 'Interviewer',
-          role: 'Role / Team',
-          decision: 'Decision',
-          colArea: 'Area',
-          colWt: 'Wt',
-          colScore: 'Score',
-          colWeighted: 'Weighted',
-          colNotes: 'Notes',
-          probeTitle: 'Master System Design Probe',
-          summaryTitle: 'Debrief Summary',
-          strength: 'Top Strengths',
-          risk: 'Biggest Risk / Tradeoff Concern',
-          followup: 'Follow-Up Question',
-        },
-      },
-      fa: {
-        appTitle: 'ارزیابی توسعه‌دهنده ارشد .NET',
-        appSubtitle: 'آفلاین • ذخیره خودکار در مرورگر',
-        sharedTitle: 'نمایش کارت اشتراک‌گذاری‌شده',
-        sharedDesc: 'این کارت از طریق لینک باز شده است. برای نگه داشتن آن، یک کپی ذخیره کنید.',
-        saveCopy: 'ذخیره کپی',
-        metaHeading: 'مشخصات کاندیدا',
-        rename: 'تغییر نام',
-        delete: 'حذف',
-        lblCandidate: 'نام کاندیدا',
-        phCandidate: 'مثلاً علی رضایی',
-        lblInterviewer: 'مصاحبه‌کننده',
-        defaultInterviewer: 'رضا شفیع',
-        lblDate: 'تاریخ مصاحبه',
-        lblRole: 'نقش / تیم',
-        defaultRole: 'CHR.Health.Core / Financial & Partner Integrations',
-        key1: 'خط قرمز',
-        key2: 'تئوری / جونیور',
-        key3: 'سینیور قابل‌اتکا',
-        key4: 'فراتر از انتظار',
-        matrixHeading: 'ماتریس ارزیابی',
-        matrixSub: 'امتیاز ۱ تا ۴ • بخش‌های A–E الزامی (۷۵٪)',
-        scoredFmt: (n, t) => `${n} از ${t} امتیازدهی شده`,
-        addNotes: 'افزودن یادداشت / شواهد',
-        hasNotes: 'یادداشت (ذخیره شده)',
-        phNotes: 'شواهد، مثال‌های واقعی و تریدآف‌های مطرح‌شده...',
-        clear: 'پاک کردن',
-        wtPrefix: 'وزن',
-        probeHeading: 'سناریوی طراحی سیستم (Master Probe)',
-        probeBadge: 'اختیاری',
-        probeDesc: 'ارسال درخواست/خسارت بیمه به API شریک خارجی ← ثبت مالی داخلی ← اطلاع‌رسانی به کاربر.',
-        summaryHeading: 'جمع‌بندی مصاحبه',
-        lblStrength: 'نقاط قوت اصلی',
-        phStrength: 'عمق فنی واقعی، درک تریدآف‌ها یا تجربه شاخص...',
-        lblRisk: 'بزرگ‌ترین ریسک / دغدغه',
-        phRisk: 'کمبودها، تمایل به پیچیده‌سازی یا موارد نیازمند بررسی بیشتر...',
-        lblFollowup: 'سوال پیگیری (در صورت تایید اولیه)',
-        phFollowup: 'موضوع مناسب برای جلسه ۳۰ دقیقه‌ای PR Review یا Pairing...',
-        btnShareInline: 'کپی لینک اشتراک',
-        btnMdInline: 'کپی Markdown',
-        btnShareFooter: 'اشتراک',
-        menuTitle: 'پشتیبان‌گیری و عملیات',
-        exportJson: 'خروجی JSON همه کارت‌ها',
-        importJson: 'ورودی JSON کارت‌ها',
-        clearScores: 'پاک کردن امتیازات این کارت',
-        cancel: 'انصراف',
-        confirm: 'تایید',
-        newCardTitle: 'کارت کاندیدای جدید',
-        newCardMsg: 'نام کاندیدا را برای شروع یک ارزیابی جدید وارد کنید.',
-        newCardBtn: 'ایجاد کارت',
-        renameTitle: 'تغییر نام کاندیدا',
-        renameMsg: 'نام نمایشی این کارت را ویرایش کنید.',
-        renameBtn: 'ذخیره نام',
-        deleteTitle: 'حذف کارت ارزیابی؟',
-        deleteMsg: (name) => `آیا «${name}» از این دستگاه حذف شود؟`,
-        clearTitle: 'پاک کردن امتیازات؟',
-        clearMsg: 'تمام امتیازات A–I و بخش طراحی سیستم برای این کارت صفر شوند؟',
-        thresholdNote: 'بله قطعی: ≥ ۳.۲۰ بدون نمره کمتر از ۳ در A–E  •  بله مشروط: ۲.۷۰–۳.۱۹ (بدون نمره ۱ در A–E)  •  رد: < ۲.۷۰ یا هر نمره ۱ در A–E',
-        tiers: {
-          mandatory: 'الزامی',
-          nice: 'مزیت مهم',
-          bonus: 'امتیاز ویژه JD',
-        },
-        probeOpts: { Weak: 'ضعیف', Solid: 'خوب', Strong: 'عالی', 'N/A': 'نامشخص' },
-        decisions: {
-          pending: 'در انتظار',
-          inProgress: (n) => `در حال ارزیابی (${n}/9)`,
-          strongYes: 'بله قطعی / استخدام',
-          strongYesShort: 'بله قطعی',
-          leanYes: 'بله مشروط / جلسه پیگیری',
-          leanYesShort: 'بله مشروط',
-          leanYesGap: 'بله مشروط (شکاف در A–E)',
-          noHire: 'عدم استخدام',
-          noHireOne: 'عدم استخدام (۱ در A–E)',
-        },
-        toasts: {
-          created: 'کارت کاندیدای جدید ساخته شد',
-          renamed: 'نام کارت تغییر کرد',
-          deleted: 'کارت حذف شد',
-          savedCopy: 'یک کپی در کارت‌های شما ذخیره شد!',
-          linkCopied: 'لینک اشتراک‌گذاری کپی شد!',
-          mdCopied: 'گزارش Markdown کپی شد!',
-          copyFailed: 'کپی ناموفق بود — دستی امتحان کنید',
-          exported: 'فایل پشتیبان JSON دانلود شد',
-          imported: (n) => `${n} کارت با موفقیت وارد شد`,
-          invalidJson: 'فایل JSON نامعتبر است',
-          noValidCards: 'هیچ کارت معتبری یافت نشد',
-          cleared: 'امتیازات پاک شدند',
-          invalidLink: 'داده لینک اشتراک‌گذاری نامعتبر است',
-        },
-        md: {
-          title: 'فرم ارزیابی توسعه‌دهنده ارشد .NET',
-          candidate: 'کاندیدا',
-          date: 'تاریخ',
-          interviewer: 'مصاحبه‌کننده',
-          role: 'نقش / تیم',
-          decision: 'تصمیم نهایی',
-          colArea: 'بخش',
-          colWt: 'وزن',
-          colScore: 'امتیاز',
-          colWeighted: 'وزنی',
-          colNotes: 'یادداشت‌ها',
-          probeTitle: 'سناریوی طراحی سیستم',
-          summaryTitle: 'جمع‌بندی مصاحبه',
-          strength: 'نقاط قوت اصلی',
-          risk: 'بزرگ‌ترین ریسک / دغدغه',
-          followup: 'سوال پیگیری',
-        },
-      },
-    };
+    const STORAGE_KEY = 'dotnet_scorecard_state_v2';
+    const LANG_KEY = 'dotnet_scorecard_lang_v2';
 
     const CATEGORIES = [
       {
-        id: 'A', weight: 0.15, weightLabel: '15%', mandatory: true, tierKey: 'mandatory',
+        id: 'A', weight: 0.15, mandatory: true, tier: 'mandatory',
         title: { en: 'Fundamentals', fa: 'مبانی و اصول طراحی' },
         signals: {
           en: 'SOLID, DRY vs. WET, OOP, composition over inheritance, Design Patterns',
-          fa: 'SOLID، DRY در برابر WET، OOP، ترکیب‌بندی (Composition)، الگوهای طراحی',
+          fa: 'SOLID، DRY در برابر WET، OOP، ترکیب به‌جای وراثت، الگوهای طراحی'
         },
+        tooltip: {
+          en: 'Strong: Knows when duplication (WET) beats wrong abstraction. Red Flag: Recites acronyms or forces 6 layers for simple CRUD.',
+          fa: 'قوی: می‌داند چه زمانی تکرار (WET) بهتر از انتزاع اشتباه است. پرچم قرمز: فقط تعریف حفظی یا لایه‌بندی بی‌دلیل برای CRUD ساده.'
+        },
+        question: {
+          en: '1) When is WET better than DRY? 2) Two partners share 70% of mapping and a third arrives—how do you apply Strategy/composition for OCP without breaking LSP/ISP? 3) When would you undo that abstraction?',
+          fa: '۱) چه زمانی WET بهتر از DRY است؟ ۲) دو شریک ۷۰٪ مپینگ مشترک دارند و شریک سوم اضافه می‌شود؛ چطور با Strategy/Composition اصل OCP را بدون نقض LSP/ISP حفظ می‌کنید؟ ۳) کی آن انتزاع را حذف می‌کنید؟'
+        },
+        tradeoff: {
+          en: 'Wrong abstraction couples unrelated domains and costs more than localized duplication.',
+          fa: 'انتزاع اشتباه دامنه‌های نامرتبط را به هم قفل می‌کند و پرهزینه‌تر از تکرار محدود است.'
+        }
       },
       {
-        id: 'B', weight: 0.15, weightLabel: '15%', mandatory: true, tierKey: 'mandatory',
-        title: { en: 'Core .NET & Runtime', fa: 'هسته .NET و زمان اجرا' },
+        id: 'B', weight: 0.15, mandatory: true, tier: 'mandatory',
+        title: { en: 'Core .NET & Runtime', fa: 'هسته دات‌نت و زمان اجرا' },
         signals: {
-          en: 'DI lifetimes, async/await, ThreadPool starvation, GC / Span<T>, Result pattern',
-          fa: 'طول عمر DI، async/await، ThreadPool، GC و Span<T>، الگوی Result',
+          en: 'ASP.NET Core, DI lifetimes, async/await, ThreadPool starvation, GC/Span<T>, Result pattern',
+          fa: 'ASP.NET Core، طول عمر DI، async/await، گرسنگی ThreadPool، GC/Span<T>، الگوی Result'
         },
+        tooltip: {
+          en: 'Strong: Diagnoses with metrics/dumps before rewriting; reserves Span<T>/pooling for hot paths. Red Flag: Sync-over-async or ignores captive dependencies.',
+          fa: 'قوی: قبل از بازنویسی با متریک و دامپ علت‌یابی می‌کند؛ Span<T> را برای مسیرهای داغ می‌گذارد. پرچم قرمز: بی‌توجهی به captive dependency یا sync-over-async.'
+        },
+        question: {
+          en: '1) What breaks if a Scoped DbContext is injected into a Singleton worker? 2) Latency spikes to 10s while CPU is 30%—how do you prove ThreadPool starvation vs. GC pressure? 3) When is zero-allocation code worth the readability cost?',
+          fa: '۱) تزریق DbContext با طول عمر Scoped در یک Singleton چه مشکلی می‌سازد؟ ۲) اگر تاخیر ۱۰ ثانیه شود ولی CPU روی ۳۰٪ باشد، چطور ThreadPool starvation را از فشار GC تفکیک می‌کنید؟ ۳) کی کدنویسی بدون تخصیص حافظه می‌ارزد؟'
+        },
+        tradeoff: {
+          en: 'Zero-allocation tricks hurt readability and maintenance—only justify them with profiler evidence.',
+          fa: 'تکنیک‌های zero-allocation خوانایی را کم می‌کنند و فقط با شواهد پروفایلر توجیه‌پذیرند.'
+        }
       },
       {
-        id: 'C', weight: 0.15, weightLabel: '15%', mandatory: true, tierKey: 'mandatory',
+        id: 'C', weight: 0.15, mandatory: true, tier: 'mandatory',
         title: { en: 'EF Core & Data Access', fa: 'EF Core و دسترسی به داده' },
         signals: {
-          en: 'Direct DbContext, tracking vs. AsNoTracking, N+1, Dapper/raw SQL, concurrency',
-          fa: 'DbContext مستقیم، tracking و N+1، Dapper/SQL خام، کنترل هم‌زمانی',
+          en: 'Direct DbContext, AsNoTracking/projections, N+1, migrations, Dapper/raw SQL, concurrency tokens',
+          fa: 'DbContext مستقیم، AsNoTracking/پروجکشن، N+1، مایگریشن‌ها، Dapper/SQL خام، توکن هم‌زمانی'
         },
+        tooltip: {
+          en: 'Strong: Spots N+1, cartesian explosions, and uses rowversion/transactions properly. Red Flag: Blindly wraps EF Core in generic repositories hiding SQL.',
+          fa: 'قوی: N+1 و cartesian explosion را می‌بیند و از rowversion/تراکنش درست استفاده می‌کند. پرچم قرمز: Repository جنریک کورکورانه که SQL را پنهان می‌کند.'
+        },
+        question: {
+          en: '1) Why do teams skip generic Repository wrappers over EF Core? 2) A nested policy endpoint suddenly times out—how do you find N+1 or cartesian explosion? 3) Optimistic vs. pessimistic concurrency on concurrent balance updates?',
+          fa: '۱) چرا تیم‌ها Repository جنریک روی EF Core نمی‌گذارند؟ ۲) اگر یک اندپوینت تودرتو تایم‌اوت بدهد، چطور N+1 یا cartesian explosion را پیدا می‌کنید؟ ۳) هم‌زمانی خوش‌بینانه در برابر بدبینانه برای آپدیت موجودی؟'
+        },
+        tradeoff: {
+          en: 'Direct DbContext keeps SQL transparent; raw SQL/Dapper wins on heavy reporting or bulk paths.',
+          fa: 'DbContext مستقیم SQL را شفاف نگه می‌دارد؛ Dapper/SQL خام در گزارش‌های سنگین برنده است.'
+        }
       },
       {
-        id: 'D', weight: 0.15, weightLabel: '15%', mandatory: true, tierKey: 'mandatory',
-        title: { en: 'SQL Server', fa: 'SQL Server و بهینه‌سازی' },
+        id: 'D', weight: 0.15, mandatory: true, tier: 'mandatory',
+        title: { en: 'SQL Server', fa: 'اس‌کیو‌ال سرور (SQL Server)' },
         signals: {
-          en: 'Indexes, execution plans, SARGability, isolation levels (RCSI), deadlocks',
-          fa: 'ایندکس‌ها، Execution Plan، SARGability، سطوح ایزوله‌سازی، Deadlock',
+          en: 'Clustered/non-clustered & covering indexes, execution plans, SARGability, RCSI, deadlocks',
+          fa: 'ایندکس کلاستر/غیرکلاستر و covering، Execution Plan، SARGability، سطح ایزولیشن RCSI، ددلاک'
         },
+        tooltip: {
+          en: 'Strong: Reads execution plans/waits and balances read vs. write cost. Red Flag: Slaps indexes on every column without knowing key lookups or deadlocks.',
+          fa: 'قوی: پلن اجرا و انتظارها را می‌خواند و تعادل خواندن/نوشتن را می‌فهمد. پرچم قرمز: ایندکس‌گذاری روی همه ستون‌ها بدون شناخت deadlock یا lookup.'
+        },
+        question: {
+          en: '1) Why can an extra index slow a write-heavy financial table? 2) WHERE YEAR(CreatedAt) = 2026 causes an Index Scan—how do you make it SARGable? 3) Two invoice updates deadlock—how do you read the graph and choose RCSI vs. update ordering?',
+          fa: '۱) چرا ایندکس اضافه جدول مالی پرنوشتار را کند می‌کند؟ ۲) شرط YEAR(CreatedAt)=2026 باعث Scan می‌شود؛ چطور SARGable می‌سازید؟ ۳) دو آپدیت فاکتور ددلاک می‌شوند؛ چطور گراف را می‌خوانید و بین RCSI و ترتیب آپدیت تصمیم می‌گیرید؟'
+        },
+        tradeoff: {
+          en: 'Covering indexes speed reads at the cost of extra disk, memory, and write amplification.',
+          fa: 'ایندکس‌های covering خواندن را سریع می‌کنند اما هزینه نوشتن، دیسک و حافظه را بالا می‌برند.'
+        }
       },
       {
-        id: 'E', weight: 0.15, weightLabel: '15%', mandatory: true, tierKey: 'mandatory',
+        id: 'E', weight: 0.15, mandatory: true, tier: 'mandatory',
         title: { en: 'Distributed Systems & Infra', fa: 'سیستم‌های توزیع‌شده و زیرساخت' },
         signals: {
-          en: 'Idempotency, Outbox/Inbox, message brokers, Redis, Docker/K8s, observability',
-          fa: 'Idempotency، Outbox/Inbox، صف پیام، Redis، Docker/K8s، مانیتورینگ',
+          en: 'Idempotency keys, retries/circuit breakers, Outbox/Inbox, RabbitMQ/Kafka/MassTransit, Redis, Docker/K8s, OpenTelemetry',
+          fa: 'کلیدهای Idempotency، Retry/Circuit Breaker، Outbox/Inbox، RabbitMQ/Kafka/MassTransit، Redis، Docker/K8s، OpenTelemetry'
         },
+        tooltip: {
+          en: 'Strong: Designs for partial failures, eventual consistency, and graceful shutdown. Red Flag: Assumes the network and external partner APIs are always reliable.',
+          fa: 'قوی: برای خطای جزئی، سازگاری نهایی و خاموشی ایمن طراحی می‌کند. پرچم قرمز: فرض می‌کند شبکه و API شریک همیشه سالم هستند.'
+        },
+        question: {
+          en: '1) Partner API times out on payment submission—did it succeed or fail? 2) Design the idempotency key, Outbox, and reconciliation job to prevent double-charge. 3) How does K8s graceful shutdown affect in-flight queue messages?',
+          fa: '۱) API شریک هنگام ثبت پرداخت تایم‌اوت می‌دهد؛ موفق شد یا نه؟ ۲) کلید idempotency، Outbox و جاب تطبیق را برای جلوگیری از دوبار کسر شدن طراحی کنید. ۳) graceful shutdown در K8s چه اثری روی پیام‌های در حال پردازش دارد؟'
+        },
+        tradeoff: {
+          en: 'Outbox/sagas guarantee eventual consistency but add operational and debugging overhead.',
+          fa: 'الگوی Outbox/Saga سازگاری نهایی را تضمین می‌کند اما پیچیدگی عملیاتی و دیباگ را زیاد می‌کند.'
+        }
       },
       {
-        id: 'F', weight: 0.075, weightLabel: '7.5%', mandatory: false, tierKey: 'nice',
-        title: { en: 'TDD & Testing', fa: 'TDD و استراتژی تست' },
+        id: 'F', weight: 0.075, mandatory: false, tier: 'nice',
+        title: { en: 'TDD & Testing Strategy', fa: 'TDD و استراتژی تست' },
         signals: {
-          en: 'Behavior vs. mock soup, WebApplicationFactory, Testcontainers',
-          fa: 'تست رفتار در برابر ماک‌سازی زیاد، WebApplicationFactory، Testcontainers',
+          en: 'Red-Green-Refactor, behavior vs. mocking, WebApplicationFactory, Testcontainers',
+          fa: 'Red-Green-Refactor، تست رفتار در برابر ماک کردن، WebApplicationFactory، Testcontainers'
         },
+        tooltip: {
+          en: 'Strong: Tests behavior with real DB containers where constraints matter. Red Flag: Over-mocks everything 1:1 or skips tests entirely.',
+          fa: 'قوی: رفتار را تست می‌کند و برای محدودیت‌های دیتابیس از کانتینر واقعی استفاده می‌کند. پرچم قرمز: ماک کردن افراطی یا حذف کامل تست.'
+        },
+        question: {
+          en: '1) Difference between testing implementation details vs. behavior? 2) For an EF Core + SQL Server workflow, what do you mock vs. run in Testcontainers? 3) How do you practice TDD when requirements shift mid-sprint?',
+          fa: '۱) تفاوت تست جزئیات پیاده‌سازی با تست رفتار چیست؟ ۲) در یک فلوی EF Core + SQL Server چه چیزی ماک می‌شود و چه چیزی با Testcontainers اجرا می‌شود؟ ۳) وقتی نیازمندی وسط اسپرینت عوض می‌شود چطور TDD می‌زنید؟'
+        },
+        tradeoff: {
+          en: 'Mocks are fast but brittle; real-DB integration tests catch SQL/migration bugs at slower CI speed.',
+          fa: 'ماک‌ها سریع اما شکننده‌اند؛ تست‌های دیتابیس واقعی باگ‌های SQL را می‌گیرند اما CI را کندتر می‌کنند.'
+        }
       },
       {
-        id: 'G', weight: 0.075, weightLabel: '7.5%', mandatory: false, tierKey: 'nice',
+        id: 'G', weight: 0.075, mandatory: false, tier: 'nice',
         title: { en: 'DDD & Tactical Patterns', fa: 'DDD و الگوهای تاکتیکی' },
         signals: {
-          en: 'Bounded Contexts, Aggregates, Value Objects, Anti-Corruption Layer (ACL)',
-          fa: 'Bounded Context، Aggregate، Value Object، لایه ACL',
+          en: 'Bounded Contexts, Aggregates, Value Objects, Domain Events, ACL',
+          fa: 'Bounded Context، Aggregate، Value Object، Domain Event، Anti-Corruption Layer (ACL)'
         },
+        tooltip: {
+          en: 'Strong: Right-sizes DDD—rich models for complex invariants, simple scripts for CRUD. Red Flag: Forces full DDD onto lookup tables or puts all logic in controllers.',
+          fa: 'قوی: DDD را به‌اندازه به کار می‌برد. پرچم قرمز: تحمیل DDD کامل به جداول ساده یا ریختن تمام منطق در کنترلر.'
+        },
+        question: {
+          en: '1) Where do business rules live—services or entities—and when is a transaction script fine? 2) One Aggregate vs. two linked by ID? 3) How does an ACL protect your core model from messy third-party partner schemas?',
+          fa: '۱) قوانین بیزینس در سرویس باشند یا موجودیت و کی transaction script کافی است؟ ۲) یک Aggregate یا دو Aggregate مرتبط با ID؟ ۳) چطور ACL مدل هسته را در برابر اسکیمای شلخته شریک محافظت می‌کند؟'
+        },
+        tradeoff: {
+          en: 'Large aggregates protect immediate consistency but increase lock contention and load cost.',
+          fa: 'Aggregate بزرگ سازگاری آنی را حفظ می‌کند اما برخورد هم‌زمانی و هزینه بارگذاری را بالا می‌برد.'
+        }
       },
       {
-        id: 'H', weight: 0.05, weightLabel: '5%', mandatory: false, tierKey: 'bonus',
-        title: { en: 'InsurTech / FinTech', fa: 'اینشورتک / فینتک' },
+        id: 'H', weight: 0.05, mandatory: false, tier: 'bonus',
+        title: { en: 'InsurTech & FinTech Domain', fa: 'دامنه InsurTech و FinTech' },
         signals: {
-          en: 'Append-only ledgers, amendments, retroactive refunds, audit trails, decimal',
-          fa: 'دفترکل فقط-افزودنی، الحاقیه و بازگشت وجه، Audit Trail، دقت decimal',
+          en: 'Append-only ledgers, immutability, amendments/endorsements, retroactive refunds, decimal precision',
+          fa: 'دفتر کل append-only، تغییرناپذیری، الحاقیه/اصلاحیه بیمه‌نامه، استرداد عطف‌به‌ماسبق، دقت decimal'
         },
+        tooltip: {
+          en: 'Strong: Preserves full audit history and handles decimal rounding cleanly. Red Flag: Uses destructive UPDATEs on prices or float/double for money.',
+          fa: 'قوی: تاریخچه کامل ممیزی را حفظ می‌کند و گرد کردن decimal را درست می‌بیند. پرچم قرمز: UPDATE مخرب روی مبلغ یا استفاده از float/double.'
+        },
+        question: {
+          en: '1) Why is UPDATE Policies SET Price = NewPrice dangerous? 2) How do you model a mid-term endorsement triggering a partial refund after settlement? 3) How do you handle decimal rounding across split line items?',
+          fa: '۱) چرا UPDATE روی قیمت بیمه‌نامه خطرناک است؟ ۲) الحاقیه میان‌دوره‌ای با استرداد جزئی بعد از تسویه را چطور مدل می‌کنید؟ ۳) خطای گرد کردن decimal در اقلام خردشده را چطور حل می‌کنید؟'
+        },
+        tradeoff: {
+          en: 'Append-only ledgers make audits airtight at the cost of heavier projections and storage.',
+          fa: 'مدل append-only ممیزی را بی‌نقص می‌کند اما ذخیره‌سازی و ساخت گزارش‌ها را سنگین‌تر می‌سازد.'
+        }
       },
       {
-        id: 'I', weight: 0.05, weightLabel: '5%', mandatory: false, tierKey: 'bonus',
-        title: { en: 'AI Systems & Agents', fa: 'سیستم‌های هوش مصنوعی و Agentها' },
+        id: 'I', weight: 0.05, mandatory: false, tier: 'bonus',
+        title: { en: 'AI Systems & Agents', fa: 'سیستم‌های هوش مصنوعی و ایجنت‌ها' },
         signals: {
-          en: 'Tool/MCP schemas, auth/PII guardrails, evals vs. deterministic rules engine',
-          fa: 'قرارداد ابزار/MCP، محدودیت‌های Auth/PII، ارزیابی (Eval) در برابر قوانین ثابت',
+          en: 'Tool/MCP contracts, schema validation, auth/PII guardrails, evals vs. deterministic rules engine',
+          fa: 'قرارداد ابزارها/MCP، اعتبارسنجی اسکیما، گاردریل‌های احراز هویت/PII، ارزیابی (eval) در برابر موتور قوانین'
         },
-      },
+        tooltip: {
+          en: 'Strong: Bounds agents with typed schemas, least-privilege auth, and evals. Red Flag: Treats LLMs as unguarded magic with direct DB/write access.',
+          fa: 'قوی: ایجنت را با اسکیماهای تایپ‌شده، دسترسی حداقلی و eval محدود می‌کند. پرچم قرمز: اعتماد کورکورانه به LLM برای عملیات حساس.'
+        },
+        question: {
+          en: '1) When is a plain deterministic rules engine better than an AI agent? 2) If an agent calls tools touching health/financial data, how do you enforce auth, schema validation, and replay safety? 3) How do you eval a model swap before prod?',
+          fa: '۱) چه زمانی موتور قوانین ساده بهتر از ایجنت AI است؟ ۲) اگر ایجنت ابزارهای مرتبط با داده سلامت/مالی را صدا بزند، چطور auth، اعتبارسنجی اسکیما و ایمنی replay را تضمین می‌کنید؟ ۳) چطور تغییر مدل را قبل از پروداکشن ارزیابی می‌کنید؟'
+        },
+        tradeoff: {
+          en: 'Strict schemas and deterministic routing cut hallucination risk but add rigidity and latency.',
+          fa: 'اسکیمای سخت‌گیرانه و مسیریابی قطعی ریسک توهم را کم می‌کند اما انعطاف را کاهش و تاخیر را افزایش می‌دهد.'
+        }
+      }
     ];
 
     const PROBE_LEVELS = [
-      {
-        id: 'L1',
-        opts: ['Weak', 'Solid', 'Strong'],
-        title: { en: 'Level 1 — Modeling & SOLID', fa: 'سطح ۱ — مدل‌سازی و SOLID' },
-        desc: { en: 'Entities, validation placement, Result vs. exceptions', fa: 'موجودیت‌ها، محل اعتبارسنجی، Result در برابر Exception' },
-      },
-      {
-        id: 'L2',
-        opts: ['Weak', 'Solid', 'Strong'],
-        title: { en: 'Level 2 — EF Core & SQL Server', fa: 'سطح ۲ — EF Core و SQL Server' },
-        desc: { en: 'Indexing & double-submit protection', fa: 'ایندکس‌گذاری و جلوگیری از ثبت تکراری' },
-      },
-      {
-        id: 'L3',
-        opts: ['Weak', 'Solid', 'Strong'],
-        title: { en: 'Level 3 — Failure & Consistency', fa: 'سطح ۳ — خطا و سازگاری داده' },
-        desc: { en: 'Crash/timeout self-healing (Outbox / idempotency / reconciliation)', fa: 'خودترمیمی در قطعی/Timeout (Outbox / Idempotency / مغایرت‌گیری)' },
-      },
-      {
-        id: 'L4',
-        opts: ['N/A', 'Solid', 'Strong'],
-        title: { en: 'Level 4 (Bonus) — History / AI', fa: 'سطح ۴ (امتیاز ویژه) — تاریخچه / AI' },
-        desc: { en: 'Retroactive amendment audit + safe AI triage boundary', fa: 'ثبت تاریخچه تغییرات عطف‌به‌ماسبق + مرز امن عامل AI' },
-      },
+      { id: 'l1', title: { en: 'Level 1 — Modeling & SOLID', fa: 'سطح ۱ — مدل‌سازی و SOLID' }, desc: { en: 'Entities, validation placement, Result vs. exceptions', fa: 'موجودیت‌ها، محل اعتبارسنجی، الگوی Result در برابر استثنا' }, allowNA: false },
+      { id: 'l2', title: { en: 'Level 2 — EF Core & SQL Server', fa: 'سطح ۲ — EF Core و SQL Server' }, desc: { en: 'Indexing & double-submit protection', fa: 'ایندکس‌گذاری و جلوگیری از ثبت تکراری' }, allowNA: false },
+      { id: 'l3', title: { en: 'Level 3 — Failure & Consistency', fa: 'سطح ۳ — خطا و سازگاری' }, desc: { en: 'Crash/timeout self-healing (Outbox / idempotency / reconciliation)', fa: 'خودترمیمی در برابر کرش و تایم‌اوت (Outbox / idempotency / تطبیق)' }, allowNA: false },
+      { id: 'l4', title: { en: 'Level 4 — History & AI Bonus', fa: 'سطح ۴ — تاریخچه و هوش مصنوعی (امتیازی)' }, desc: { en: 'Retroactive amendment audit + safe AI triage boundary', fa: 'ممیزی اصلاحیه عطف‌به‌ماسبق + مرز امن تریاژ هوش مصنوعی' }, allowNA: true }
     ];
 
-    /* =========================================================================
-     * App State
-     * ========================================================================= */
-    let lang = 'en';
-    let cards = [];
-    let activeCardId = null;
-    let sharedPreviewCard = null;
-    let probeOpen = false;
-    const openNotes = new Set();
-
-    function t() {
-      return I18N[lang];
-    }
-
-    function todayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function createBlankCard(name) {
-      const scores = {};
-      const notes = {};
-      CATEGORIES.forEach((c) => {
-        scores[c.id] = null;
-        notes[c.id] = '';
-      });
-      const probe = {};
-      PROBE_LEVELS.forEach((p) => { probe[p.id] = null; });
-      return {
-        id: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-        candidate: name || (lang === 'fa' ? 'کاندیدای جدید' : 'New Candidate'),
-        interviewer: I18N[lang].defaultInterviewer,
-        date: todayISO(),
-        role: I18N[lang].defaultRole,
-        scores,
-        notes,
-        probe,
-        summary: { strength: '', risk: '', followup: '' },
-        updatedAt: Date.now(),
-      };
-    }
-
-    function getDisplayCard() {
-      return sharedPreviewCard || cards.find((c) => c.id === activeCardId) || cards[0];
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
-        localStorage.setItem(ACTIVE_KEY, activeCardId || '');
-        localStorage.setItem(LANG_KEY, lang);
-      } catch (e) {
-        console.error('Storage error:', e);
+    const UI_TEXT = {
+      en: {
+        appTitle: 'Senior .NET Interview Scorecard',
+        appSubtitle: 'CHR.Health.Core / Financial & Partner Integrations',
+        btnNew: 'New',
+        sharedTitle: 'Viewing shared candidate snapshot',
+        sharedDesc: 'Save a copy to your device to edit, or dismiss to return to your saved cards.',
+        saveCopy: 'Save Copy',
+        dismiss: 'Dismiss',
+        metaHeading: 'Candidate Details',
+        deleteBtn: 'Delete',
+        lblCandidate: 'Candidate Name',
+        phCandidate: 'e.g. Ali Rezaei',
+        lblInterviewer: 'Interviewer',
+        lblDate: 'Date',
+        keys: ['Red Flag', 'Textbook', 'Solid Senior', 'Bar-Raiser'],
+        matrixHeading: 'Evaluation Matrix',
+        matrixSub: 'Hover or tap the info icon for quick signals, or expand each guide for progressive questions.',
+        scored: 'scored',
+        tierMandatory: 'Mandatory',
+        tierNice: 'Nice-to-Have',
+        tierBonus: 'JD Bonus',
+        guideBtn: 'Guide & Questions',
+        subTopicsLbl: 'Sub-topics to Probe',
+        progQLbl: 'Progressive Question (Basic → Advanced)',
+        tradeoffLbl: 'Tradeoff / Mental Model',
+        notesLbl: 'Notes',
+        clearScore: 'Clear',
+        notesPh: 'Evidence, war stories, tradeoffs mentioned...',
+        probeHeading: 'Master System Design Probe',
+        probeBadge: 'Optional • 20–25 min',
+        probeScenario: 'Claim/policy submission to external partner API → internal settlement → user notification.',
+        probeOpts: { weak: 'Weak', solid: 'Solid', strong: 'Strong', na: 'N/A' },
+        summaryHeading: 'Live Debrief Summary',
+        lblStrength: 'Top Strength',
+        phStrength: 'Concrete strength or war story...',
+        lblRisk: 'Biggest Risk / Tradeoff Concern',
+        phRisk: 'Missing guardrails, over-engineering...',
+        lblFollowup: 'Follow-up Question',
+        phFollowup: 'Optional probe if pairing...',
+        btnShare: 'Copy Share Link',
+        btnMd: 'Copy Markdown',
+        thresholdHint: 'Strong Yes: ≥ 3.20 & A–E ≥ 3 • Lean Yes: 2.70–3.19 • No: < 2.70 or any 1 in A–E',
+        decision: {
+          pending: 'Pending',
+          strong: 'Strong Yes / Hire',
+          lean: 'Lean Yes / Pair',
+          no: 'No Hire'
+        },
+        reason: {
+          pending: 'Score mandatory categories (A–E) to see recommendation.',
+          strong: 'Meets all thresholds: Weighted ≥ 3.20 and every mandatory area (A–E) ≥ 3.',
+          lean: 'Solid signal (2.70–3.19). Recommend a 30-min PR-review pairing before deciding.',
+          noLow: 'Weighted score is below 2.70 threshold.',
+          noFlag: 'Contains a Red Flag (score 1) in a mandatory category (A–E).'
+        },
+        toasts: {
+          copiedLink: 'Share link copied!',
+          copiedMd: 'Markdown summary copied!',
+          savedShared: 'Saved to your device!',
+          created: 'Candidate card created',
+          deleted: 'Candidate deleted',
+          reset: 'Scores cleared for candidate',
+          imported: 'Backup imported!',
+          importErr: 'Invalid JSON file',
+          exported: 'JSON backup downloaded',
+          needName: 'Enter a candidate name first'
+        }
+      },
+      fa: {
+        appTitle: 'کارت امتیازدهی مصاحبه سینیور دات‌نت',
+        appSubtitle: 'CHR.Health.Core / Financial و یکپارچه‌سازی شرکا',
+        btnNew: 'جدید',
+        sharedTitle: 'در حال مشاهده نسخه اشتراکی کارجو',
+        sharedDesc: 'برای ویرایش یک کپی روی دستگاه ذخیره کنید یا ببندید.',
+        saveCopy: 'ذخیره کپی',
+        dismiss: 'بستن',
+        metaHeading: 'مشخصات کارجو',
+        deleteBtn: 'حذف',
+        lblCandidate: 'نام کارجو',
+        phCandidate: 'مثلاً علی رضایی',
+        lblInterviewer: 'مصاحبه‌کننده',
+        lblDate: 'تاریخ',
+        keys: ['پرچم قرمز', 'تئوری/جونیور', 'سینیور مطمئن', 'فراتر از انتظار'],
+        matrixHeading: 'ماتریس ارزیابی',
+        matrixSub: 'روی آیکون اطلاعات بزنید تا سیگنال‌ها را ببینید یا راهنمای سوالات هر بخش را باز کنید.',
+        scored: 'امتیاز داده شده',
+        tierMandatory: 'الزامی',
+        tierNice: 'مزیت مهم',
+        tierBonus: 'امتیاز ویژه JD',
+        guideBtn: 'راهنما و سوالات',
+        subTopicsLbl: 'سرفصل‌های بررسی',
+        progQLbl: 'سوال پیش‌رونده (پایه ← پیشرفته)',
+        tradeoffLbl: 'تریدآف / مدل ذهنی مورد انتظار',
+        notesLbl: 'یادداشت‌ها',
+        clearScore: 'پاک کردن',
+        notesPh: 'شواهد، تجربیات واقعی، تریدآف‌های مطرح‌شده...',
+        probeHeading: 'سوال جامع طراحی سیستم',
+        probeBadge: 'اختیاری • ۲۰ تا ۲۵ دقیقه',
+        probeScenario: 'ثبت خسارت/بیمه‌نامه در API شریک ← تسویه مالی داخلی ← اطلاع‌رسانی به کاربر.',
+        probeOpts: { weak: 'ضعیف', solid: 'خوب', strong: 'قوی', na: 'ندارد' },
+        summaryHeading: 'خلاصه زنده جلسه',
+        lblStrength: 'نقطه قوت اصلی',
+        phStrength: 'تجربه یا توانمندی برجسته...',
+        lblRisk: 'بزرگ‌ترین ریسک / دغدغه',
+        phRisk: 'فقدان گاردریل، پیچیدگی بی‌دلیل...',
+        lblFollowup: 'سوال پیگیری',
+        phFollowup: 'برای جلسه تکمیلی/PR review...',
+        btnShare: 'کپی لینک اشتراکی',
+        btnMd: 'کپی Markdown',
+        thresholdHint: 'تایید قوی: ≥ ۳.۲۰ و A–E ≥ ۳ • تایید مشروط: ۲.۷۰–۳.۱۹ • رد: < ۲.۷۰ یا هر ۱ در A–E',
+        decision: {
+          pending: 'در انتظار امتیاز',
+          strong: 'تایید قوی / استخدام',
+          lean: 'تایید مشروط / Pairing',
+          no: 'عدم تایید'
+        },
+        reason: {
+          pending: 'برای دریافت پیشنهاد، دسته‌های الزامی (A–E) را امتیازدهی کنید.',
+          strong: 'تمام معیارها رعایت شده‌اند: میانگین موزون ≥ ۳.۲۰ و تمام A–E حداقل ۳.',
+          lean: 'سیگنال متوسط رو به بالا (۲.۷۰–۳.۱۹). یک جلسه ۳۰ دقیقه‌ای بررسی PR پیشنهاد می‌شود.',
+          noLow: 'میانگین موزون کمتر از حد نصاب ۲.۷۰ است.',
+          noFlag: 'در یکی از دسته‌های الزامی (A–E) امتیاز ۱ (پرچم قرمز) ثبت شده است.'
+        },
+        toasts: {
+          copiedLink: 'لینک اشتراکی کپی شد!',
+          copiedMd: 'خلاصه Markdown کپی شد!',
+          savedShared: 'روی دستگاه ذخیره شد!',
+          created: 'کارت کارجو ساخته شد',
+          deleted: 'کارت کارجو حذف شد',
+          reset: 'امتیازهای این کارجو پاک شد',
+          imported: 'فایل پشتیبان بازیابی شد!',
+          importErr: 'فایل JSON نامعتبر است',
+          exported: 'پشتیبان JSON دانلود شد',
+          needName: 'ابتدا نام کارجو را وارد کنید'
+        }
       }
+    };
+
+    /* =========================================================================
+     * App State & Persistence
+     * ========================================================================= */
+    let lang = localStorage.getItem(LANG_KEY) === 'fa' ? 'fa' : 'en';
+    let state = { candidates: [], activeId: null };
+    let sharedCandidate = null;
+    let isViewingShared = false;
+    let probeOpen = false;
+    let openGuides = {};
+    let openNotes = {};
+    let openTooltips = {};
+    let toastTimer = null;
+
+    function createBlankCandidate(name = '') {
+      const today = new Date().toISOString().split('T')[0];
+      return {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        interviewer: 'Reza Shafie',
+        date: today,
+        scores: {},
+        notes: {},
+        probe: {},
+        topStrength: '',
+        biggestRisk: '',
+        followUp: ''
+      };
     }
 
     function loadState() {
       try {
-        const savedLang = localStorage.getItem(LANG_KEY);
-        if (savedLang === 'fa' || savedLang === 'en') lang = savedLang;
-
         const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        cards = Array.isArray(parsed) && parsed.length > 0 ? parsed : [createBlankCard(lang === 'fa' ? 'کاندیدای ۱' : 'Candidate 1')];
-
-        const savedActive = localStorage.getItem(ACTIVE_KEY);
-        activeCardId = cards.some((c) => c.id === savedActive) ? savedActive : cards[0].id;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.candidates) && parsed.candidates.length > 0) {
+            state = parsed;
+            if (!state.candidates.some(c => c.id === state.activeId)) {
+              state.activeId = state.candidates[0].id;
+            }
+            return;
+          }
+        }
       } catch (e) {
-        cards = [createBlankCard('Candidate 1')];
-        activeCardId = cards[0].id;
+        console.warn('Could not load localStorage state', e);
       }
+      const starter = createBlankCandidate('Sample Candidate');
+      state = { candidates: [starter], activeId: starter.id };
+      saveState();
     }
 
-    /* =========================================================================
-     * Base64 UTF-8 Share Link Encoding / Decoding
-     * ========================================================================= */
-    function encodeCard(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function decodeCard(str) {
-      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-      while (b64.length % 4 !== 0) b64 += '=';
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
-
-    function checkShareHash() {
-      const hash = window.location.hash || '';
-      if (!hash.startsWith('#data=')) return;
+    function saveState() {
       try {
-        const incoming = decodeCard(hash.slice(6));
-        if (!incoming || typeof incoming !== 'object' || !incoming.scores) return;
-        sharedPreviewCard = Object.assign(createBlankCard(incoming.candidate || 'Shared'), incoming);
-        document.getElementById('shared-banner').classList.remove('hidden');
-        try {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        } catch (_) {}
-      } catch (err) {
-        showToast(t().toasts.invalidLink, 'rose');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save localStorage state', e);
       }
     }
 
-    /* =========================================================================
-     * Scoring & Decision Engine
-     * ========================================================================= */
-    function computeMetrics(card) {
-      let weighted = 0;
-      let scored = 0;
-      let hasOneMandatory = false;
-      let hasTwoMandatory = false;
-      let missingMandatory = false;
+    function getCurrentCandidate() {
+      if (isViewingShared && sharedCandidate) return sharedCandidate;
+      return state.candidates.find(c => c.id === state.activeId) || state.candidates[0];
+    }
 
-      CATEGORIES.forEach((cat) => {
-        const val = Number(card.scores?.[cat.id]);
-        if (val >= 1 && val <= 4) {
-          scored += 1;
-          weighted += val * cat.weight;
+    /* =========================================================================
+     * Weighted Scoring & Decision Engine
+     * ========================================================================= */
+    function computeMetrics(c) {
+      let weightedSum = 0;
+      let scoredCount = 0;
+      let mandatoryScored = 0;
+      let hasMandatoryOne = false;
+      let allMandatoryAtLeastThree = true;
+
+      CATEGORIES.forEach(cat => {
+        const s = Number(c.scores?.[cat.id] || 0);
+        if (s >= 1 && s <= 4) {
+          scoredCount++;
+          weightedSum += s * cat.weight;
           if (cat.mandatory) {
-            if (val === 1) hasOneMandatory = true;
-            if (val === 2) hasTwoMandatory = true;
+            mandatoryScored++;
+            if (s === 1) hasMandatoryOne = true;
+            if (s < 3) allMandatoryAtLeastThree = false;
           }
         } else if (cat.mandatory) {
-          missingMandatory = true;
+          allMandatoryAtLeastThree = false;
         }
       });
 
-      const total = Math.round(weighted * 100) / 100;
-      const d = t().decisions;
-      let decision = { label: d.pending, short: d.pending, tone: 'slate' };
+      const total = Math.round(weightedSum * 100) / 100;
+      const t = UI_TEXT[lang];
+      let decisionKey = 'pending';
+      let badgeClass = 'bg-white/5 border-white/10 text-slate-300';
+      let barClass = 'bg-slate-500';
+      let dotClass = 'bg-slate-500';
+      let reason = t.reason.pending;
 
-      if (scored === 0) return { total, scored, decision };
-
-      if (hasOneMandatory || (scored === CATEGORIES.length && total < 2.7)) {
-        decision = { label: hasOneMandatory ? d.noHireOne : d.noHire, short: d.noHire, tone: 'rose' };
-      } else if (scored < CATEGORIES.length && total < 2.7) {
-        decision = { label: d.inProgress(scored), short: d.pending, tone: 'slate' };
-      } else if (total >= 3.2 && !hasOneMandatory && !hasTwoMandatory && !missingMandatory) {
-        decision = { label: d.strongYes, short: d.strongYesShort, tone: 'emerald' };
-      } else if (total >= 2.7 && total < 3.2) {
-        decision = { label: d.leanYes, short: d.leanYesShort, tone: 'amber' };
-      } else {
-        decision = { label: d.leanYesGap, short: d.leanYesShort, tone: 'amber' };
+      if (scoredCount > 0) {
+        if (hasMandatoryOne) {
+          decisionKey = 'no';
+          badgeClass = 'bg-rose-500/15 border-rose-400/40 text-rose-200';
+          barClass = 'bg-rose-500';
+          dotClass = 'bg-rose-400';
+          reason = t.reason.noFlag;
+        } else if (total >= 3.2 && mandatoryScored === 5 && allMandatoryAtLeastThree) {
+          decisionKey = 'strong';
+          badgeClass = 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200';
+          barClass = 'bg-gradient-to-r from-emerald-500 to-teal-400';
+          dotClass = 'bg-emerald-400';
+          reason = t.reason.strong;
+        } else if (total >= 2.7) {
+          decisionKey = 'lean';
+          badgeClass = 'bg-amber-500/15 border-amber-400/40 text-amber-200';
+          barClass = 'bg-amber-400';
+          dotClass = 'bg-amber-400';
+          reason = t.reason.lean;
+        } else {
+          decisionKey = 'no';
+          badgeClass = 'bg-rose-500/15 border-rose-400/40 text-rose-200';
+          barClass = 'bg-rose-500';
+          dotClass = 'bg-rose-400';
+          reason = t.reason.noLow;
+        }
       }
 
-      return { total, scored, decision };
+      return { total, scoredCount, decisionKey, badgeClass, barClass, dotClass, reason };
     }
 
     /* =========================================================================
-     * UI Rendering
+     * Rendering Functions
      * ========================================================================= */
-    function applyLanguageChrome() {
-      const tr = t();
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
-      document.title = tr.appTitle;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-      // Toggle buttons active styling
-      const enBtn = document.getElementById('lang-en');
-      const faBtn = document.getElementById('lang-fa');
-      enBtn.className = lang === 'en'
-        ? 'px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-950 shadow-sm transition'
-        : 'px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
-      faBtn.className = lang === 'fa'
-        ? 'px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-950 shadow-sm transition'
-        : 'px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+    function applyStaticText() {
+      const t = UI_TEXT[lang];
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('font-fa', lang === 'fa');
+      document.body.classList.toggle('font-sans', lang === 'en');
 
-      // Static labels
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+      document.getElementById('lang-en').className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${lang === 'en' ? 'bg-white text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('lang-fa').className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${lang === 'fa' ? 'bg-white text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`;
 
-      setText('ui-app-title', tr.appTitle);
-      setText('ui-app-subtitle', tr.appSubtitle);
-      setText('ui-shared-title', tr.sharedTitle);
-      setText('ui-shared-desc', tr.sharedDesc);
-      setText('btn-save-shared-copy', tr.saveCopy);
-      setText('ui-meta-heading', tr.metaHeading);
-      setText('btn-rename-card', tr.rename);
-      setText('btn-delete-card', tr.delete);
-      setText('lbl-candidate', tr.lblCandidate);
-      setPh('field-candidate', tr.phCandidate);
-      setText('lbl-interviewer', tr.lblInterviewer);
-      setPh('field-interviewer', tr.defaultInterviewer);
-      setText('lbl-date', tr.lblDate);
-      setText('lbl-role', tr.lblRole);
-      setPh('field-role', tr.defaultRole);
-      setText('ui-key-1', tr.key1);
-      setText('ui-key-2', tr.key2);
-      setText('ui-key-3', tr.key3);
-      setText('ui-key-4', tr.key4);
-      setText('ui-matrix-heading', tr.matrixHeading);
-      setText('ui-matrix-sub', tr.matrixSub);
-      setText('ui-probe-heading', tr.probeHeading);
-      setText('ui-probe-badge', tr.probeBadge);
-      setText('ui-probe-desc', tr.probeDesc);
-      setText('ui-summary-heading', tr.summaryHeading);
-      setText('lbl-strength', tr.lblStrength);
-      setPh('field-strength', tr.phStrength);
-      setText('lbl-risk', tr.lblRisk);
-      setPh('field-risk', tr.phRisk);
-      setText('lbl-followup', tr.lblFollowup);
-      setPh('field-followup', tr.phFollowup);
-      setText('ui-btn-share-inline', tr.btnShareInline);
-      setText('ui-btn-md-inline', tr.btnMdInline);
-      setText('ui-btn-share-footer', tr.btnShareFooter);
-      setText('ui-menu-title', tr.menuTitle);
-      setText('ui-export-json', tr.exportJson);
-      setText('ui-import-json', tr.importJson);
-      setText('ui-clear-scores', tr.clearScores);
-      setText('ui-threshold-note', tr.thresholdNote);
+      document.getElementById('app-title').textContent = t.appTitle;
+      document.getElementById('app-subtitle').textContent = t.appSubtitle;
+      document.getElementById('btn-new-label').textContent = t.btnNew;
+      document.getElementById('shared-banner-title').textContent = t.sharedTitle;
+      document.getElementById('shared-banner-desc').textContent = t.sharedDesc;
+      document.getElementById('btn-save-shared').textContent = t.saveCopy;
+      document.getElementById('btn-dismiss-shared').textContent = t.dismiss;
+      document.getElementById('meta-heading').textContent = t.metaHeading;
+      document.getElementById('btn-delete-candidate').textContent = t.deleteBtn;
+      document.getElementById('lbl-candidate-name').textContent = t.lblCandidate;
+      document.getElementById('input-candidate-name').placeholder = t.phCandidate;
+      document.getElementById('lbl-interviewer').textContent = t.lblInterviewer;
+      document.getElementById('lbl-date').textContent = t.lblDate;
+      for (let i = 1; i <= 4; i++) document.getElementById(`key-${i}`).textContent = t.keys[i - 1];
+      document.getElementById('matrix-heading').textContent = t.matrixHeading;
+      document.getElementById('matrix-sub').textContent = t.matrixSub;
+      document.getElementById('probe-heading').textContent = t.probeHeading;
+      document.getElementById('probe-badge').textContent = t.probeBadge;
+      document.getElementById('probe-scenario').textContent = t.probeScenario;
+      document.getElementById('summary-heading').textContent = t.summaryHeading;
+      document.getElementById('lbl-strength').textContent = t.lblStrength;
+      document.getElementById('input-strength').placeholder = t.phStrength;
+      document.getElementById('lbl-risk').textContent = t.lblRisk;
+      document.getElementById('input-risk').placeholder = t.phRisk;
+      document.getElementById('lbl-followup').textContent = t.lblFollowup;
+      document.getElementById('input-followup').placeholder = t.phFollowup;
+      document.querySelector('#btn-share-link span').textContent = t.btnShare;
+      document.querySelector('#btn-copy-md span').textContent = t.btnMd;
+      document.getElementById('threshold-hint').textContent = t.thresholdHint;
     }
 
     function renderTabs() {
-      const strip = document.getElementById('candidate-tabs');
-      strip.innerHTML = '';
-      cards.forEach((card) => {
-        const isActive = !sharedPreviewCard && card.id === activeCardId;
-        const { total, decision } = computeMetrics(card);
-        const dotClass =
-          decision.tone === 'emerald' ? 'bg-emerald-400'
-          : decision.tone === 'amber' ? 'bg-amber-400'
-          : decision.tone === 'rose' ? 'bg-rose-400'
-          : 'bg-slate-500';
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = isActive
-          ? 'shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950 shadow-sm transition'
-          : 'shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.05] text-slate-300 border border-white/[0.08] hover:bg-white/[0.1] transition';
-
-        btn.innerHTML = `
-          <span class="h-1.5 w-1.5 rounded-full ${dotClass}"></span>
-          <span class="max-w-[120px] truncate">${escapeHtml(card.candidate || '—')}</span>
-          <span class="font-num text-[10px] font-bold ${isActive ? 'text-slate-600' : 'text-slate-400'}">${total.toFixed(2)}</span>
+      const wrap = document.getElementById('candidate-tabs');
+      wrap.innerHTML = state.candidates.map(c => {
+        const active = !isViewingShared && c.id === state.activeId;
+        const m = computeMetrics(c);
+        const label = c.name?.trim() || (lang === 'fa' ? 'کارجوی بدون نام' : 'Unnamed');
+        return `
+          <button type="button" onclick="selectCandidate('${c.id}')" class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs border transition ${active ? 'bg-white text-slate-950 border-white font-bold shadow' : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 font-medium'}">
+            <span class="w-2 h-2 rounded-full ${m.dotClass}"></span>
+            <span class="max-w-[140px] truncate">${escapeHtml(label)}</span>
+            <span class="font-mono text-[11px] opacity-75" dir="ltr">${m.total.toFixed(2)}</span>
+          </button>
         `;
-        btn.addEventListener('click', () => {
-          sharedPreviewCard = null;
-          document.getElementById('shared-banner').classList.add('hidden');
-          activeCardId = card.id;
-          saveState();
-          renderAll();
-        });
-        strip.appendChild(btn);
-      });
+      }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    function renderMatrix() {
+      const c = getCurrentCandidate();
+      const t = UI_TEXT[lang];
+      const list = document.getElementById('matrix-list');
 
-    function renderMetadata(card) {
-      document.getElementById('field-candidate').value = card.candidate || '';
-      document.getElementById('field-interviewer').value = card.interviewer || '';
-      document.getElementById('field-date').value = card.date || todayISO();
-      document.getElementById('field-role').value = card.role || '';
-      document.getElementById('field-strength').value = card.summary?.strength || '';
-      document.getElementById('field-risk').value = card.summary?.risk || '';
-      document.getElementById('field-followup').value = card.summary?.followup || '';
-    }
+      list.innerHTML = CATEGORIES.map(cat => {
+        const score = Number(c.scores?.[cat.id] || 0);
+        const note = c.notes?.[cat.id] || '';
+        const weighted = score ? (score * cat.weight).toFixed(3) : '—';
+        const isGuideOpen = !!openGuides[cat.id];
+        const isNoteOpen = !!openNotes[cat.id] || note.length > 0;
+        const isTipOpen = !!openTooltips[cat.id];
 
-    function tierBadgeStyle(key) {
-      if (key === 'mandatory') return 'bg-rose-500/10 text-rose-300 border-rose-400/20';
-      if (key === 'nice') return 'bg-sky-500/10 text-sky-300 border-sky-400/20';
-      return 'bg-emerald-500/10 text-emerald-300 border-emerald-400/20';
-    }
+        const tierLabel = cat.tier === 'mandatory' ? t.tierMandatory : cat.tier === 'nice' ? t.tierNice : t.tierBonus;
+        const tierCls = cat.tier === 'mandatory'
+          ? 'bg-rose-500/15 text-rose-200 border-rose-500/25'
+          : cat.tier === 'nice'
+            ? 'bg-sky-500/15 text-sky-200 border-sky-500/25'
+            : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/25';
 
-    function renderMatrix(card) {
-      const tr = t();
-      const container = document.getElementById('matrix-container');
-      container.innerHTML = '';
+        const pillStyles = {
+          1: 'bg-gradient-to-b from-rose-500/30 to-rose-500/15 border-rose-400/80 text-rose-100 shadow-lg shadow-rose-500/25',
+          2: 'bg-gradient-to-b from-amber-500/30 to-amber-500/15 border-amber-400/80 text-amber-100 shadow-lg shadow-amber-500/20',
+          3: 'bg-gradient-to-b from-sky-500/30 to-sky-500/15 border-sky-400/80 text-sky-100 shadow-lg shadow-sky-500/25',
+          4: 'bg-gradient-to-b from-emerald-500/35 to-indigo-500/20 border-emerald-400/85 text-emerald-100 shadow-lg shadow-emerald-500/30'
+        };
 
-      CATEGORIES.forEach((cat) => {
-        const val = card.scores?.[cat.id] ?? null;
-        const wtVal = val ? (val * cat.weight).toFixed(2) : '—';
-        const note = card.notes?.[cat.id] || '';
-        const isOpen = openNotes.has(cat.id) || note.trim().length > 0;
+        return `
+          <article class="rounded-2xl bg-slate-900/70 backdrop-blur border border-white/10 hover:border-white/20 p-4 sm:p-5 shadow-xl shadow-black/20 transition">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-md bg-white/10 border border-white/10 font-mono text-xs font-bold text-white">${cat.id}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-white">${escapeHtml(cat.title[lang])}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${tierCls}">${tierLabel}</span>
 
-        const el = document.createElement('div');
-        el.className = 'glass-card rounded-2xl p-4';
-
-        el.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-num inline-flex items-center justify-center h-5.5 px-1.5 rounded-md bg-white/[0.08] border border-white/10 text-[11px] font-bold text-white">${cat.id}</span>
-                <h3 class="text-sm font-bold text-white leading-snug">${cat.title[lang]}</h3>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${tierBadgeStyle(cat.tierKey)}">${tr.tiers[cat.tierKey]}</span>
+                  <!-- Info Icon / Hover & Tap Tooltip -->
+                  <div class="relative inline-flex items-center group">
+                    <button type="button" onclick="toggleTooltip('${cat.id}')" aria-label="Quick signals" class="w-5 h-5 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 flex items-center justify-center text-slate-400 hover:text-emerald-300 transition">
+                      <span class="font-mono text-[10px] font-bold">i</span>
+                    </button>
+                    <div class="${isTipOpen ? 'block' : 'hidden group-hover:block'} absolute z-30 bottom-full mb-2 ${lang === 'fa' ? 'right-0' : 'left-0'} w-64 sm:w-72 p-3 rounded-xl bg-slate-800 border border-white/15 shadow-2xl text-[11px] leading-relaxed text-slate-200 pointer-events-none">
+                      ${escapeHtml(cat.tooltip[lang])}
+                    </div>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(cat.signals[lang])}</p>
               </div>
-              <p class="text-[11.5px] text-slate-400 mt-1.5 leading-relaxed">${cat.signals[lang]}</p>
-            </div>
-            <div class="text-end shrink-0">
-              <div class="text-[10px] font-medium text-slate-500">${tr.wtPrefix} <span class="font-num text-slate-400">${cat.weightLabel}</span></div>
-              <div class="font-num text-xs font-bold mt-0.5 ${val ? 'text-emerald-300' : 'text-slate-600'}">${wtVal}</div>
-            </div>
-          </div>
 
-          <!-- Satisfying 1-4 Pill Buttons -->
-          <div class="grid grid-cols-4 gap-2 mt-3.5" role="group">
-            ${[1, 2, 3, 4].map((n) => {
-              const active = val === n;
-              const cls = active
-                ? `pill-${n}-active`
-                : 'bg-white/[0.03] border-white/[0.09] text-slate-300 hover:bg-white/[0.08] hover:text-white';
-              return `
-                <button
-                  type="button"
-                  data-cat="${cat.id}"
-                  data-val="${n}"
-                  class="score-pill font-num h-12 rounded-2xl border text-[15px] font-bold transition-all active:scale-95 ${cls}"
-                >
-                  ${n}
+              <!-- Weight & Weighted Contribution -->
+              <div class="text-end shrink-0">
+                <div class="text-[10px] font-semibold text-slate-500 font-mono" dir="ltr">${(cat.weight * 100).toFixed(cat.weight === 0.075 ? 1 : 0)}%</div>
+                <div class="text-xs sm:text-sm font-mono font-bold mt-0.5 ${score ? 'text-emerald-400' : 'text-slate-600'}" dir="ltr">${weighted}</div>
+              </div>
+            </div>
+
+            <!-- 1-4 Score Pills -->
+            <div class="grid grid-cols-4 gap-2 mt-4" dir="ltr">
+              ${[1, 2, 3, 4].map(n => `
+                <button type="button" onclick="setScore('${cat.id}', ${n})" class="h-11 sm:h-10 rounded-xl border text-sm font-bold font-mono transition active:scale-95 ${score === n ? pillStyles[n] : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'}">${n}</button>
+              `).join('')}
+            </div>
+
+            <!-- Controls Row: Collapsible Guide + Notes + Clear -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/5">
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleGuide('${cat.id}')" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-300 hover:text-indigo-200 transition">
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isGuideOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                  <span>${t.guideBtn}</span>
                 </button>
-              `;
-            }).join('')}
-          </div>
+                <button type="button" onclick="toggleNote('${cat.id}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
+                  <span>${t.notesLbl}${note ? ' •' : ''}</span>
+                </button>
+              </div>
+              ${score ? `<button type="button" onclick="setScore('${cat.id}', 0)" class="text-[11px] font-semibold text-slate-500 hover:text-rose-300 transition">${t.clearScore}</button>` : ''}
+            </div>
 
-          <!-- Notes Toggle Row -->
-          <div class="mt-2.5 flex items-center justify-between">
-            <button
-              type="button"
-              data-toggle-note="${cat.id}"
-              class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 hover:text-slate-200 py-1 transition"
-            >
-              <svg class="w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-90' : (lang === 'fa' ? 'rotate-180' : '')}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-              </svg>
-              <span>${note.trim() ? tr.hasNotes : tr.addNotes}</span>
-            </button>
-            ${val ? `<button type="button" data-clear="${cat.id}" class="text-[11px] font-medium text-slate-500 hover:text-rose-300 transition px-1.5 py-0.5">${tr.clear}</button>` : ''}
-          </div>
+            <!-- Collapsible Interviewer Guide Window -->
+            <div class="${isGuideOpen ? 'block' : 'hidden'} mt-3 p-3.5 rounded-xl bg-slate-950/75 border border-indigo-400/20 space-y-2.5 text-xs">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-0.5">${t.subTopicsLbl}</p>
+                <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.signals[lang])}</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">${t.progQLbl}</p>
+                <p class="text-slate-100 leading-relaxed">${escapeHtml(cat.question[lang])}</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-0.5">${t.tradeoffLbl}</p>
+                <p class="text-slate-300 leading-relaxed">${escapeHtml(cat.tradeoff[lang])}</p>
+              </div>
+            </div>
 
-          <div class="accordion-content ${isOpen ? 'open' : ''}" data-drawer="${cat.id}">
-            <div class="accordion-inner pt-2">
-              <textarea
-                data-note="${cat.id}"
-                rows="2"
-                placeholder="${tr.phNotes}"
-                class="field-input w-full rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 resize-y"
-              ></textarea>
+            <!-- Notes Input -->
+            <div class="${isNoteOpen ? 'block' : 'hidden'} mt-3">
+              <textarea rows="2" oninput="updateNote('${cat.id}', this.value)" placeholder="${escapeHtml(t.notesPh)}" class="w-full rounded-xl bg-slate-950/70 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20 resize-y transition">${escapeHtml(note)}</textarea>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderProbe() {
+      const c = getCurrentCandidate();
+      const t = UI_TEXT[lang];
+      const body = document.getElementById('probe-body');
+      const chev = document.getElementById('probe-chevron');
+      body.classList.toggle('hidden', !probeOpen);
+      chev.classList.toggle('rotate-180', probeOpen);
+
+      body.innerHTML = PROBE_LEVELS.map(lvl => {
+        const val = c.probe?.[lvl.id] || '';
+        const opts = lvl.allowNA ? ['na', 'solid', 'strong'] : ['weak', 'solid', 'strong'];
+        const activeCls = {
+          weak: 'bg-rose-500/20 border-rose-400/60 text-rose-200',
+          solid: 'bg-sky-500/20 border-sky-400/60 text-sky-200',
+          strong: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200',
+          na: 'bg-slate-600/40 border-slate-400/60 text-white'
+        };
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-950/65 border border-white/5">
+            <h4 class="text-xs font-bold text-white">${escapeHtml(lvl.title[lang])}</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(lvl.desc[lang])}</p>
+            <div class="grid grid-cols-3 gap-2 mt-3">
+              ${opts.map(opt => `
+                <button type="button" onclick="setProbe('${lvl.id}', '${opt}')" class="py-1.5 px-2 rounded-lg border text-[11px] font-bold transition ${val === opt ? activeCls[opt] : 'bg-white/[0.03] border-white/10 text-slate-400 hover:bg-white/10 hover:text-white'}">${t.probeOpts[opt]}</button>
+              `).join('')}
             </div>
           </div>
         `;
-
-        const ta = el.querySelector(`[data-note="${cat.id}"]`);
-        ta.value = note;
-
-        el.querySelectorAll('.score-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (sharedPreviewCard) promoteSharedCard();
-            const c = getDisplayCard();
-            const n = Number(btn.dataset.val);
-            c.scores[cat.id] = c.scores[cat.id] === n ? null : n;
-            c.updatedAt = Date.now();
-            saveState();
-            renderMatrix(c);
-            renderFooter(c);
-            renderTabs();
-          });
-        });
-
-        const clearBtn = el.querySelector(`[data-clear="${cat.id}"]`);
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            const c = getDisplayCard();
-            c.scores[cat.id] = null;
-            c.updatedAt = Date.now();
-            saveState();
-            renderMatrix(c);
-            renderFooter(c);
-            renderTabs();
-          });
-        }
-
-        const toggle = el.querySelector(`[data-toggle-note="${cat.id}"]`);
-        toggle.addEventListener('click', () => {
-          const drawer = el.querySelector(`[data-drawer="${cat.id}"]`);
-          const icon = toggle.querySelector('svg');
-          const willOpen = !drawer.classList.contains('open');
-          drawer.classList.toggle('open', willOpen);
-          if (willOpen) {
-            openNotes.add(cat.id);
-            icon.className = 'w-3.5 h-3.5 transition-transform rotate-90';
-            setTimeout(() => ta.focus(), 140);
-          } else {
-            openNotes.delete(cat.id);
-            icon.className = `w-3.5 h-3.5 transition-transform ${lang === 'fa' ? 'rotate-180' : ''}`;
-          }
-        });
-
-        ta.addEventListener('input', (e) => {
-          const c = getDisplayCard();
-          c.notes[cat.id] = e.target.value;
-          c.updatedAt = Date.now();
-          saveState();
-        });
-
-        container.appendChild(el);
-      });
+      }).join('');
     }
 
-    function probeOptStyle(opt, active) {
-      if (!active) return 'bg-white/[0.03] border-white/[0.09] text-slate-400 hover:text-white hover:bg-white/[0.08]';
-      if (opt === 'Weak') return 'bg-rose-500/20 border-rose-400/70 text-rose-200';
-      if (opt === 'Solid') return 'bg-sky-500/20 border-sky-400/70 text-sky-200';
-      if (opt === 'Strong') return 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200';
-      return 'bg-slate-600/40 border-slate-400/60 text-white';
-    }
+    function renderSummary() {
+      const c = getCurrentCandidate();
+      const t = UI_TEXT[lang];
+      const m = computeMetrics(c);
+      const pct = Math.min(100, Math.round((m.total / 4) * 100));
 
-    function renderProbe(card) {
-      const tr = t();
-      const container = document.getElementById('probe-container');
-      container.innerHTML = '';
+      document.getElementById('scored-count-chip').textContent = `${m.scoredCount} / 9`;
+      document.getElementById('total-score-num').textContent = m.total.toFixed(2);
+      document.getElementById('summary-progress-text').textContent = `${pct}%`;
 
-      PROBE_LEVELS.forEach((lvl) => {
-        const selected = card.probe?.[lvl.id] || null;
-        const row = document.createElement('div');
-        row.className = 'rounded-xl bg-black/25 border border-white/[0.06] p-3 space-y-2.5';
-        row.innerHTML = `
-          <div>
-            <div class="text-xs font-bold text-white">${lvl.title[lang]}</div>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${lvl.desc[lang]}</p>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            ${lvl.opts.map((opt) => {
-              const active = selected === opt;
-              return `
-                <button
-                  type="button"
-                  data-lvl="${lvl.id}"
-                  data-opt="${opt}"
-                  class="py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 ${probeOptStyle(opt, active)}"
-                >
-                  ${tr.probeOpts[opt]}
-                </button>
-              `;
-            }).join('')}
+      const bar = document.getElementById('total-score-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${m.barClass}`;
+
+      const badge = document.getElementById('decision-badge');
+      badge.textContent = t.decision[m.decisionKey];
+      badge.className = `px-2.5 py-1 rounded-full text-[11px] font-bold border ${m.badgeClass}`;
+      document.getElementById('decision-reason').textContent = m.reason;
+
+      // Mobile Footer Sync
+      document.getElementById('mobile-score-num').textContent = m.total.toFixed(2);
+      const mBadge = document.getElementById('mobile-decision-badge');
+      mBadge.textContent = t.decision[m.decisionKey];
+      mBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold border font-sans ${m.badgeClass}`;
+      document.getElementById('mobile-score-sub').textContent = `${m.scoredCount} / 9 ${t.scored}`;
+
+      // Breakdown chips
+      document.getElementById('breakdown-grid').innerHTML = CATEGORIES.map(cat => {
+        const s = Number(c.scores?.[cat.id] || 0);
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/5 text-[11px] font-mono" dir="ltr">
+            <span class="font-bold text-slate-400">${cat.id}</span>
+            <span class="font-bold ${s ? 'text-white' : 'text-slate-600'}">${s || '–'}</span>
           </div>
         `;
-        row.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const c = getDisplayCard();
-            if (!c.probe) c.probe = {};
-            const opt = btn.dataset.opt;
-            c.probe[lvl.id] = c.probe[lvl.id] === opt ? null : opt;
-            c.updatedAt = Date.now();
-            saveState();
-            renderProbe(c);
-          });
-        });
-        container.appendChild(row);
-      });
+      }).join('');
     }
 
-    function renderFooter(card) {
-      const { total, scored, decision } = computeMetrics(card);
-      const tr = t();
-
-      const ring = document.getElementById('footer-ring');
-      const circumference = 113.097;
-      const pct = Math.min(1, Math.max(0, total / 4));
-      ring.style.strokeDashoffset = String(circumference * (1 - pct));
-
-      const ringColor =
-        decision.tone === 'emerald' ? '#34D399'
-        : decision.tone === 'amber' ? '#FBBF24'
-        : decision.tone === 'rose' ? '#FB7185'
-        : '#64748B';
-      ring.setAttribute('stroke', ringColor);
-
-      const badgeCls =
-        decision.tone === 'emerald' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
-        : decision.tone === 'amber' ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
-        : decision.tone === 'rose' ? 'bg-rose-500/15 text-rose-300 border-rose-400/30'
-        : 'bg-white/[0.06] text-slate-300 border-white/10';
-
-      document.getElementById('footer-score').textContent = total.toFixed(2);
-      const fBadge = document.getElementById('footer-badge');
-      fBadge.textContent = decision.label;
-      fBadge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border truncate ${badgeCls}`;
-
-      const sBadge = document.getElementById('summary-badge');
-      sBadge.textContent = decision.short;
-      sBadge.className = `inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeCls}`;
-
-      document.getElementById('footer-sub').textContent = tr.scoredFmt(scored, CATEGORIES.length);
-      document.getElementById('scored-count').textContent = `${scored} / ${CATEGORIES.length}`;
+    function syncFormFields() {
+      const c = getCurrentCandidate();
+      document.getElementById('input-candidate-name').value = c.name || '';
+      document.getElementById('input-interviewer').value = c.interviewer || '';
+      document.getElementById('input-date').value = c.date || '';
+      document.getElementById('input-strength').value = c.topStrength || '';
+      document.getElementById('input-risk').value = c.biggestRisk || '';
+      document.getElementById('input-followup').value = c.followUp || '';
+      document.getElementById('shared-banner').classList.toggle('hidden', !isViewingShared);
     }
 
     function renderAll() {
-      applyLanguageChrome();
-      const card = getDisplayCard();
+      applyStaticText();
+      syncFormFields();
       renderTabs();
-      renderMetadata(card);
-      renderMatrix(card);
-      renderProbe(card);
-      renderFooter(card);
+      renderMatrix();
+      renderProbe();
+      renderSummary();
     }
 
     /* =========================================================================
-     * Shared Card Promotion, Clipboard, Toast & Modals
+     * Interactions & Mutations
      * ========================================================================= */
-    function promoteSharedCard() {
-      if (!sharedPreviewCard) return;
-      const copy = Object.assign({}, sharedPreviewCard, {
-        id: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-        updatedAt: Date.now(),
-      });
-      cards.unshift(copy);
-      activeCardId = copy.id;
-      sharedPreviewCard = null;
-      document.getElementById('shared-banner').classList.add('hidden');
-      saveState();
-      showToast(t().toasts.savedCopy, 'emerald');
+    function setLanguage(next) {
+      lang = next;
+      localStorage.setItem(LANG_KEY, lang);
+      renderAll();
     }
 
-    let toastTimer = null;
-    function showToast(msg, tone = 'emerald') {
+    function selectCandidate(id) {
+      isViewingShared = false;
+      sharedCandidate = null;
+      state.activeId = id;
+      saveState();
+      renderAll();
+    }
+
+    function updateField(field, val) {
+      const c = getCurrentCandidate();
+      c[field] = val;
+      if (!isViewingShared) saveState();
+      if (field === 'name') renderTabs();
+    }
+
+    function setScore(catId, val) {
+      const c = getCurrentCandidate();
+      if (!c.scores) c.scores = {};
+      if (val === 0 || c.scores[catId] === val) {
+        delete c.scores[catId];
+      } else {
+        c.scores[catId] = val;
+      }
+      if (!isViewingShared) saveState();
+      renderTabs();
+      renderMatrix();
+      renderSummary();
+    }
+
+    function updateNote(catId, val) {
+      const c = getCurrentCandidate();
+      if (!c.notes) c.notes = {};
+      c.notes[catId] = val;
+      if (!isViewingShared) saveState();
+    }
+
+    function toggleGuide(catId) {
+      openGuides[catId] = !openGuides[catId];
+      renderMatrix();
+    }
+
+    function toggleNote(catId) {
+      openNotes[catId] = !openNotes[catId];
+      renderMatrix();
+    }
+
+    function toggleTooltip(catId) {
+      const next = !openTooltips[catId];
+      openTooltips = {};
+      if (next) openTooltips[catId] = true;
+      renderMatrix();
+    }
+
+    function toggleProbe() {
+      probeOpen = !probeOpen;
+      renderProbe();
+    }
+
+    function setProbe(lvlId, val) {
+      const c = getCurrentCandidate();
+      if (!c.probe) c.probe = {};
+      if (c.probe[lvlId] === val) {
+        delete c.probe[lvlId];
+      } else {
+        c.probe[lvlId] = val;
+      }
+      if (!isViewingShared) saveState();
+      renderProbe();
+    }
+
+    /* =========================================================================
+     * Modals & Candidate CRUD
+     * ========================================================================= */
+    function openNewCandidateModal() {
+      document.getElementById('new-candidate-input').value = '';
+      document.getElementById('modal-new').classList.remove('hidden');
+      setTimeout(() => document.getElementById('new-candidate-input').focus(), 50);
+    }
+
+    function confirmNewCandidate() {
+      const name = document.getElementById('new-candidate-input').value.trim();
+      if (!name) return showToast(UI_TEXT[lang].toasts.needName, 'amber');
+      const created = createBlankCandidate(name);
+      state.candidates.unshift(created);
+      state.activeId = created.id;
+      isViewingShared = false;
+      sharedCandidate = null;
+      saveState();
+      closeModals();
+      renderAll();
+      showToast(UI_TEXT[lang].toasts.created);
+    }
+
+    function openDeleteModal() {
+      document.getElementById('modal-delete').classList.remove('hidden');
+    }
+
+    function confirmDeleteCandidate() {
+      if (isViewingShared) {
+        dismissSharedBanner();
+        closeModals();
+        return;
+      }
+      state.candidates = state.candidates.filter(c => c.id !== state.activeId);
+      if (state.candidates.length === 0) {
+        state.candidates.push(createBlankCandidate('Sample Candidate'));
+      }
+      state.activeId = state.candidates[0].id;
+      saveState();
+      closeModals();
+      renderAll();
+      showToast(UI_TEXT[lang].toasts.deleted, 'rose');
+    }
+
+    function openMenuModal() {
+      document.getElementById('modal-menu').classList.remove('hidden');
+    }
+
+    function closeModals() {
+      document.getElementById('modal-new').classList.add('hidden');
+      document.getElementById('modal-delete').classList.add('hidden');
+      document.getElementById('modal-menu').classList.add('hidden');
+    }
+
+    function resetScoresForCurrent() {
+      const c = getCurrentCandidate();
+      c.scores = {};
+      c.notes = {};
+      c.probe = {};
+      c.topStrength = '';
+      c.biggestRisk = '';
+      c.followUp = '';
+      if (!isViewingShared) saveState();
+      closeModals();
+      renderAll();
+      showToast(UI_TEXT[lang].toasts.reset, 'amber');
+    }
+
+    /* =========================================================================
+     * Sharing (UTF-8 Base64 URL Hash), Markdown Export & JSON Backup
+     * ========================================================================= */
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        console.warn('Copy failed', e);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyShareLink() {
+      const c = getCurrentCandidate();
+      const payload = utf8ToBase64(JSON.stringify(c));
+      const url = `${window.location.origin}${window.location.pathname}#data=${encodeURIComponent(payload)}`;
+      copyTextFallback(url);
+      showToast(UI_TEXT[lang].toasts.copiedLink);
+    }
+
+    function copyMarkdown() {
+      const c = getCurrentCandidate();
+      const m = computeMetrics(c);
+      const t = UI_TEXT[lang];
+      const lines = [
+        `# ${t.appTitle}`,
+        `**${t.lblCandidate}:** ${c.name || '—'} | **${t.lblInterviewer}:** ${c.interviewer || '—'} | **${t.lblDate}:** ${c.date || '—'}`,
+        `**${t.summaryHeading}:** **${m.total.toFixed(2)} / 4.00** — **${t.decision[m.decisionKey]}**`,
+        '',
+        `| ID | Area | Wt | Score | Weighted | Notes |`,
+        `| :-: | :--- | :-: | :-: | :-: | :--- |`,
+        ...CATEGORIES.map(cat => {
+          const s = Number(c.scores?.[cat.id] || 0);
+          const w = s ? (s * cat.weight).toFixed(3) : '—';
+          const note = (c.notes?.[cat.id] || '').replace(/\n/g, ' ');
+          return `| **${cat.id}** | ${cat.title[lang]} | ${(cat.weight * 100)}% | ${s || '—'} | ${w} | ${note} |`;
+        }),
+        '',
+        `**${t.lblStrength}:** ${c.topStrength || '—'}`,
+        `**${t.lblRisk}:** ${c.biggestRisk || '—'}`,
+        `**${t.lblFollowup}:** ${c.followUp || '—'}`
+      ];
+      copyTextFallback(lines.join('\n'));
+      showToast(UI_TEXT[lang].toasts.copiedMd);
+    }
+
+    function checkUrlHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#data=')) return;
+      try {
+        const b64 = decodeURIComponent(hash.slice(6));
+        const decoded = JSON.parse(base64ToUtf8(b64));
+        if (decoded && typeof decoded === 'object') {
+          sharedCandidate = decoded;
+          isViewingShared = true;
+        }
+      } catch (e) {
+        console.warn('Invalid share link payload', e);
+      }
+    }
+
+    function saveSharedToLocal() {
+      if (!sharedCandidate) return;
+      const copy = { ...sharedCandidate, id: 'c_' + Date.now() };
+      state.candidates.unshift(copy);
+      state.activeId = copy.id;
+      isViewingShared = false;
+      sharedCandidate = null;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      saveState();
+      renderAll();
+      showToast(UI_TEXT[lang].toasts.savedShared);
+    }
+
+    function dismissSharedBanner() {
+      isViewingShared = false;
+      sharedCandidate = null;
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      renderAll();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dotnet-scorecards-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      closeModals();
+      showToast(UI_TEXT[lang].toasts.exported);
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed.candidates) || parsed.candidates.length === 0) throw new Error('Invalid');
+          state = parsed;
+          if (!state.candidates.some(c => c.id === state.activeId)) state.activeId = state.candidates[0].id;
+          isViewingShared = false;
+          saveState();
+          closeModals();
+          renderAll();
+          showToast(UI_TEXT[lang].toasts.imported);
+        } catch (e) {
+          showToast(UI_TEXT[lang].toasts.importErr, 'rose');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    function showToast(msg, color = 'emerald') {
       const el = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      document.getElementById('toast-dot').className =
-        tone === 'rose' ? 'h-2 w-2 rounded-full bg-rose-400'
-        : tone === 'amber' ? 'h-2 w-2 rounded-full bg-amber-400'
-        : 'h-2 w-2 rounded-full bg-emerald-400';
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `w-2 h-2 rounded-full ${color === 'rose' ? 'bg-rose-400' : color === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}`;
       el.classList.remove('opacity-0', '-translate-y-2');
       el.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        el.classList.add('opacity-0', '-translate-y-2');
         el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+        el.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
     }
 
-    function copyText(text) {
-      return new Promise((resolve) => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        resolve(ok);
-      });
-    }
-
-    function openDialog({ title, message, showInput = false, defaultValue = '', confirmText, danger = false }) {
-      return new Promise((resolve) => {
-        const tr = t();
-        const modal = document.getElementById('dialog-modal');
-        const input = document.getElementById('dialog-input');
-        const btnCancel = document.getElementById('dialog-cancel');
-        const btnOk = document.getElementById('dialog-confirm');
-
-        document.getElementById('dialog-title').textContent = title;
-        document.getElementById('dialog-message').textContent = message;
-        btnCancel.textContent = tr.cancel;
-        btnOk.textContent = confirmText || tr.confirm;
-        btnOk.className = danger
-          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition'
-          : 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition';
-
-        input.classList.toggle('hidden', !showInput);
-        input.value = defaultValue;
-        modal.classList.remove('hidden');
-        if (showInput) setTimeout(() => input.focus(), 60);
-
-        const cleanup = () => {
-          modal.classList.add('hidden');
-          btnCancel.removeEventListener('click', onCancel);
-          btnOk.removeEventListener('click', onOk);
-          input.removeEventListener('keydown', onKey);
-        };
-        const onCancel = () => { cleanup(); resolve(null); };
-        const onOk = () => { const v = showInput ? input.value.trim() : true; cleanup(); resolve(v); };
-        const onKey = (e) => { if (e.key === 'Enter') onOk(); if (e.key === 'Escape') onCancel(); };
-
-        btnCancel.addEventListener('click', onCancel);
-        btnOk.addEventListener('click', onOk);
-        input.addEventListener('keydown', onKey);
-      });
-    }
-
-    /* =========================================================================
-     * Export Builders (Share Link + Bilingual Markdown)
-     * ========================================================================= */
-    function buildShareLink(card) {
-      const base = window.location.href.split('#')[0];
-      return `${base}#data=${encodeCard(card)}`;
-    }
-
-    function buildMarkdown(card) {
-      const tr = t();
-      const m = tr.md;
-      const { total, decision } = computeMetrics(card);
-
-      const lines = [
-        `# ${m.title}`,
-        `**${m.candidate}:** ${card.candidate || '—'} | **${m.date}:** ${card.date || '—'} | **${m.interviewer}:** ${card.interviewer || '—'}`,
-        `**${m.role}:** ${card.role || '—'}`,
-        `**${m.decision}:** **${decision.label}** (\`${total.toFixed(2)} / 4.00\`)`,
-        '',
-        `| # | ${m.colArea} | ${m.colWt} | ${m.colScore} | ${m.colWeighted} | ${m.colNotes} |`,
-        `| :-: | :--- | :---: | :---: | :---: | :--- |`,
-      ];
-
-      CATEGORIES.forEach((cat) => {
-        const s = card.scores?.[cat.id];
-        const w = s ? (s * cat.weight).toFixed(2) : '—';
-        const note = (card.notes?.[cat.id] || '').replace(/\r?\n/g, ' ').replace(/\|/g, '/').trim();
-        lines.push(`| **${cat.id}** | ${cat.title[lang]} | ${cat.weightLabel} | ${s ?? '—'} | ${w} | ${note} |`);
-      });
-
-      const hasProbe = PROBE_LEVELS.some((p) => card.probe?.[p.id]);
-      if (hasProbe) {
-        lines.push('', `### ${m.probeTitle}`);
-        PROBE_LEVELS.forEach((p) => {
-          const raw = card.probe?.[p.id];
-          lines.push(`- **${p.title[lang]}:** ${raw ? tr.probeOpts[raw] : '—'}`);
-        });
-      }
-
-      lines.push(
-        '',
-        `### ${m.summaryTitle}`,
-        `- **${m.strength}:** ${(card.summary?.strength || '—').trim()}`,
-        `- **${m.risk}:** ${(card.summary?.risk || '—').trim()}`,
-        `- **${m.followup}:** ${(card.summary?.followup || '—').trim()}`
-      );
-
-      return lines.join('\n');
-    }
-
-    /* =========================================================================
-     * Wire Events
-     * ========================================================================= */
-    function bindEvents() {
-      // Language switcher
-      document.getElementById('lang-en').addEventListener('click', () => {
-        lang = 'en';
-        saveState();
-        renderAll();
-      });
-      document.getElementById('lang-fa').addEventListener('click', () => {
-        lang = 'fa';
-        saveState();
-        renderAll();
-      });
-
-      // Metadata inputs
-      const bindField = (id, fn) => {
-        document.getElementById(id).addEventListener('input', (e) => {
-          if (sharedPreviewCard) promoteSharedCard();
-          const c = getDisplayCard();
-          fn(c, e.target.value);
-          c.updatedAt = Date.now();
-          saveState();
-          if (id === 'field-candidate') renderTabs();
-        });
-      };
-      bindField('field-candidate', (c, v) => { c.candidate = v; });
-      bindField('field-interviewer', (c, v) => { c.interviewer = v; });
-      bindField('field-date', (c, v) => { c.date = v; });
-      bindField('field-role', (c, v) => { c.role = v; });
-      bindField('field-strength', (c, v) => { if (!c.summary) c.summary = {}; c.summary.strength = v; });
-      bindField('field-risk', (c, v) => { if (!c.summary) c.summary = {}; c.summary.risk = v; });
-      bindField('field-followup', (c, v) => { if (!c.summary) c.summary = {}; c.summary.followup = v; });
-
-      // Shared banner buttons
-      document.getElementById('btn-save-shared-copy').addEventListener('click', () => {
-        promoteSharedCard();
-        renderAll();
-      });
-      document.getElementById('btn-dismiss-shared').addEventListener('click', () => {
-        sharedPreviewCard = null;
-        document.getElementById('shared-banner').classList.add('hidden');
-        renderAll();
-      });
-
-      // Probe accordion
-      document.getElementById('btn-toggle-probe').addEventListener('click', () => {
-        probeOpen = !probeOpen;
-        document.getElementById('probe-accordion').classList.toggle('open', probeOpen);
-        document.getElementById('probe-chevron').classList.toggle('rotate-180', probeOpen);
-        document.getElementById('btn-toggle-probe').setAttribute('aria-expanded', String(probeOpen));
-      });
-
-      // New card
-      document.getElementById('btn-new-card').addEventListener('click', async () => {
-        const tr = t();
-        const name = await openDialog({
-          title: tr.newCardTitle,
-          message: tr.newCardMsg,
-          showInput: true,
-          confirmText: tr.newCardBtn,
-        });
-        if (name === null) return;
-        sharedPreviewCard = null;
-        document.getElementById('shared-banner').classList.add('hidden');
-        const c = createBlankCard(name || (lang === 'fa' ? `کاندیدای ${cards.length + 1}` : `Candidate ${cards.length + 1}`));
-        cards.unshift(c);
-        activeCardId = c.id;
-        openNotes.clear();
-        saveState();
-        renderAll();
-        showToast(tr.toasts.created, 'emerald');
-      });
-
-      // Rename card
-      document.getElementById('btn-rename-card').addEventListener('click', async () => {
-        const tr = t();
-        if (sharedPreviewCard) promoteSharedCard();
-        const c = getDisplayCard();
-        const name = await openDialog({
-          title: tr.renameTitle,
-          message: tr.renameMsg,
-          showInput: true,
-          defaultValue: c.candidate || '',
-          confirmText: tr.renameBtn,
-        });
-        if (!name) return;
-        c.candidate = name;
-        c.updatedAt = Date.now();
-        saveState();
-        renderAll();
-        showToast(tr.toasts.renamed, 'emerald');
-      });
-
-      // Delete card
-      document.getElementById('btn-delete-card').addEventListener('click', async () => {
-        const tr = t();
-        if (sharedPreviewCard) {
-          sharedPreviewCard = null;
-          document.getElementById('shared-banner').classList.add('hidden');
-          renderAll();
-          return;
-        }
-        const c = getDisplayCard();
-        const ok = await openDialog({
-          title: tr.deleteTitle,
-          message: tr.deleteMsg(c.candidate || '—'),
-          confirmText: tr.delete,
-          danger: true,
-        });
-        if (!ok) return;
-        cards = cards.filter((item) => item.id !== c.id);
-        if (cards.length === 0) cards = [createBlankCard(lang === 'fa' ? 'کاندیدای ۱' : 'Candidate 1')];
-        activeCardId = cards[0].id;
-        saveState();
-        renderAll();
-        showToast(tr.toasts.deleted, 'amber');
-      });
-
-      // Share link actions
-      const doShare = async () => {
-        const ok = await copyText(buildShareLink(getDisplayCard()));
-        showToast(ok ? t().toasts.linkCopied : t().toasts.copyFailed, ok ? 'emerald' : 'rose');
-      };
-      document.getElementById('btn-copy-link').addEventListener('click', doShare);
-      document.getElementById('btn-copy-link-inline').addEventListener('click', doShare);
-
-      // Copy Markdown actions
-      const doMd = async () => {
-        const ok = await copyText(buildMarkdown(getDisplayCard()));
-        showToast(ok ? t().toasts.mdCopied : t().toasts.copyFailed, ok ? 'emerald' : 'rose');
-      };
-      document.getElementById('btn-copy-md').addEventListener('click', doMd);
-      document.getElementById('btn-copy-md-inline').addEventListener('click', doMd);
-
-      // Actions menu modal
-      const menu = document.getElementById('menu-modal');
-      document.getElementById('btn-menu-toggle').addEventListener('click', () => menu.classList.remove('hidden'));
-      document.getElementById('btn-close-menu').addEventListener('click', () => menu.classList.add('hidden'));
-      menu.addEventListener('click', (e) => { if (e.target === menu) menu.classList.add('hidden'); });
-
-      // Export JSON
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(cards, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `dotnet-scorecards-${todayISO()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        menu.classList.add('hidden');
-        showToast(t().toasts.exported, 'emerald');
-      });
-
-      // Import JSON
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            const list = Array.isArray(parsed) ? parsed : [parsed];
-            let added = 0;
-            list.forEach((item) => {
-              if (item && typeof item === 'object' && item.scores) {
-                const norm = Object.assign(createBlankCard(item.candidate || 'Imported'), item);
-                const idx = cards.findIndex((x) => x.id === norm.id);
-                if (idx >= 0) cards[idx] = norm;
-                else cards.unshift(norm);
-                added++;
-              }
-            });
-            if (added > 0) {
-              activeCardId = cards[0].id;
-              sharedPreviewCard = null;
-              saveState();
-              renderAll();
-              showToast(t().toasts.imported(added), 'emerald');
-            } else {
-              showToast(t().toasts.noValidCards, 'rose');
-            }
-          } catch (_) {
-            showToast(t().toasts.invalidJson, 'rose');
-          } finally {
-            e.target.value = '';
-            menu.classList.add('hidden');
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      // Clear active scores
-      document.getElementById('btn-reset-scores').addEventListener('click', async () => {
-        menu.classList.add('hidden');
-        const tr = t();
-        const ok = await openDialog({
-          title: tr.clearTitle,
-          message: tr.clearMsg,
-          confirmText: tr.clear,
-          danger: true,
-        });
-        if (!ok) return;
-        if (sharedPreviewCard) promoteSharedCard();
-        const c = getDisplayCard();
-        CATEGORIES.forEach((cat) => { c.scores[cat.id] = null; });
-        PROBE_LEVELS.forEach((p) => { c.probe[p.id] = null; });
-        c.updatedAt = Date.now();
-        saveState();
-        renderAll();
-        showToast(tr.toasts.cleared, 'amber');
-      });
-    }
-
-    /* =========================================================================
-     * Boot
-     * ========================================================================= */
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      checkShareHash();
-      bindEvents();
-      renderAll();
-    });
+    /* Init */
+    loadState();
+    checkUrlHash();
+    renderAll();
   </script>
 </body>
 </html>
