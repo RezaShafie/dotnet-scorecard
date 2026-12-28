@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Senior .NET Interview Scorecard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars for dark mode */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #09090b; /* zinc-950 */
+      color: #f4f4f5; /* zinc-100 */
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth collapse animation */
+    .notes-drawer {
+      transition: max-height 0.22s ease, opacity 0.2s ease, margin-top 0.2s ease;
+      overflow: hidden;
+    }
+    .notes-closed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+    .notes-open {
+      max-height: 280px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-36 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+            Senior .NET Scorecard
+          </h1>
+        </div>
+        <p class="text-[11px] text-zinc-400 truncate">Offline-ready • Auto-saved locally</p>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="btn-new-card"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-zinc-950 transition shadow-sm"
+          aria-label="New candidate card"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>New</span>
+        </button>
+
+        <button
+          id="btn-menu-toggle"
+          type="button"
+          class="inline-flex items-center justify-center p-2 rounded-xl text-zinc-300 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 active:scale-95 transition"
+          aria-label="More actions"
+          title="Export / Import"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Candidate Switcher Pills -->
+    <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="candidate-tabs">
+      <!-- Rendered via JS -->
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Shared Link Banner (only visible when opened via #data=...) -->
+    <div id="shared-banner" class="hidden rounded-2xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 flex items-start gap-3">
+      <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+      </svg>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-semibold text-sky-200">Loaded from Shareable Link</p>
+        <p class="text-[11px] text-sky-300/80 mt-0.5">This scorecard has been saved to your browser as a card so you can review or edit it freely.</p>
+      </div>
+      <button id="btn-dismiss-shared" type="button" class="text-sky-300/70 hover:text-sky-200 p-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Candidate Metadata Card -->
+    <section class="rounded-2xl bg-zinc-900/80 border border-zinc-800/90 p-4 space-y-3 shadow-lg shadow-black/20">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Candidate Details</h2>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-rename-card"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-zinc-300 bg-zinc-800/80 hover:bg-zinc-700 active:scale-95 transition"
+          >
+            Rename
+          </button>
+          <button
+            id="btn-delete-card"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-rose-300 bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 active:scale-95 transition"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="field-candidate" class="block text-[11px] font-medium text-zinc-400 mb-1">Candidate Name</label>
+          <input
+            id="field-candidate"
+            type="text"
+            placeholder="e.g., Ali Rezaei"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition"
+          />
+        </div>
+        <div>
+          <label for="field-interviewer" class="block text-[11px] font-medium text-zinc-400 mb-1">Interviewer</label>
+          <input
+            id="field-interviewer"
+            type="text"
+            placeholder="Reza Shafie"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition"
+          />
+        </div>
+        <div>
+          <label for="field-date" class="block text-[11px] font-medium text-zinc-400 mb-1">Interview Date</label>
+          <input
+            id="field-date"
+            type="date"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition [color-scheme:dark]"
+          />
+        </div>
+        <div>
+          <label for="field-role" class="block text-[11px] font-medium text-zinc-400 mb-1">Role / Team</label>
+          <input
+            id="field-role"
+            type="text"
+            placeholder="Senior .NET Developer — CHR.Health.Core / CHR.Health.Financial"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Compact Scoring Key -->
+      <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+        <div class="rounded-lg bg-rose-500/10 border border-rose-500/20 px-2.5 py-1.5 text-rose-300">
+          <span class="font-bold">1</span> Red Flag
+        </div>
+        <div class="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 text-amber-300">
+          <span class="font-bold">2</span> Textbook / Jr
+        </div>
+        <div class="rounded-lg bg-sky-500/10 border border-sky-500/20 px-2.5 py-1.5 text-sky-300">
+          <span class="font-bold">3</span> Solid Senior
+        </div>
+        <div class="rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1.5 text-emerald-300">
+          <span class="font-bold">4</span> Bar-Raiser
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation Matrix Section -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-sm font-bold text-white">Evaluation Matrix</h2>
+          <p class="text-[11px] text-zinc-400">Tap 1–4 per area • Mandatory A–E (75%)</p>
+        </div>
+        <span id="scored-count" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300">
+          0 / 9 scored
+        </span>
+      </div>
+
+      <div id="matrix-container" class="space-y-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Master System Design Probe -->
+    <section class="rounded-2xl bg-zinc-900/80 border border-zinc-800/90 p-4 space-y-3.5 shadow-lg shadow-black/20">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-bold text-white">Master System Design Probe</h2>
+          <span class="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Optional</span>
+        </div>
+        <p class="text-xs text-zinc-400 mt-1">
+          Submit health insurance claim/policy to external partner API &rarr; settle financial record &rarr; notify user.
+        </p>
+      </div>
+
+      <div id="probe-container" class="space-y-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Debrief Decision Summary -->
+    <section class="rounded-2xl bg-zinc-900/80 border border-zinc-800/90 p-4 space-y-3.5 shadow-lg shadow-black/20">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-white">Debrief Decision Summary</h2>
+        <span id="summary-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border border-zinc-700 bg-zinc-800 text-zinc-300">
+          Pending
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="field-strength" class="block text-[11px] font-medium text-zinc-400 mb-1">Top Strength</label>
+          <textarea
+            id="field-strength"
+            rows="2"
+            placeholder="Concrete engineering depth, tradeoff awareness, or standout war story..."
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="field-risk" class="block text-[11px] font-medium text-zinc-400 mb-1">Biggest Risk / Tradeoff Concern</label>
+          <textarea
+            id="field-risk"
+            rows="2"
+            placeholder="Gaps, over-engineering tendencies, or areas to probe further..."
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="field-followup" class="block text-[11px] font-medium text-zinc-400 mb-1">Follow-Up Question (if leaning Yes)</label>
+          <textarea
+            id="field-followup"
+            rows="2"
+            placeholder="Topic for a 30-min pairing or PR-review follow-up..."
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 transition resize-y"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Inline Export / Share Actions (mirrors sticky bar for clarity) -->
+      <div class="pt-2 border-t border-zinc-800/80 grid grid-cols-2 gap-2">
+        <button
+          id="btn-copy-link-inline"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+          <span>Copy Share Link</span>
+        </button>
+
+        <button
+          id="btn-copy-md-inline"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-200 border border-zinc-700 hover:bg-zinc-700 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
+          </svg>
+          <span>Copy Markdown</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Decision Threshold Legend -->
+    <p class="text-center text-[11px] text-zinc-500 px-2 pb-2 leading-relaxed">
+      <strong class="text-emerald-400">Strong Yes:</strong> &ge; 3.20 &amp; no &lt; 3 in A–E &nbsp;&bull;&nbsp;
+      <strong class="text-amber-400">Lean Yes:</strong> 2.70–3.19 (or &ge; 3.20 w/ a 2 in A–E) &nbsp;&bull;&nbsp;
+      <strong class="text-rose-400">No Hire:</strong> &lt; 2.70 or any 1 in A–E
+    </p>
+  </main>
+
+  <!-- Live Sticky Footer -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/90 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-baseline gap-1.5">
+          <span id="footer-score" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white tabular-nums">0.00</span>
+          <span class="text-xs font-medium text-zinc-500">/ 4.00</span>
+        </div>
+        <div id="footer-badge" class="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-400 truncate mt-0.5">
+          Score A–I to evaluate
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-copy-md"
+          type="button"
+          class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-100 border border-zinc-700 transition"
+          title="Copy Markdown Summary"
+        >
+          MD
+        </button>
+        <button
+          id="btn-copy-link"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-zinc-950 transition shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+          <span>Share Link</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Options Drawer / Modal (JSON Export/Import) -->
+  <div id="menu-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Backup &amp; Actions</h3>
+        <button id="btn-close-menu" type="button" class="text-zinc-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-2">
+        <button
+          id="btn-export-json"
+          type="button"
+          class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-sm font-medium text-zinc-100 transition"
+        >
+          <span>Export All Cards (JSON)</span>
+          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </button>
+
+        <label class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-sm font-medium text-zinc-100 transition cursor-pointer">
+          <span>Import Cards (JSON)</span>
+          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+
+        <button
+          id="btn-reset-scores"
+          type="button"
+          class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-sm font-medium text-rose-300 transition"
+        >
+          <span>Clear Active Card Scores</span>
+          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm / Input Modal (No alert/confirm/prompt) -->
+  <div id="dialog-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <h3 id="dialog-title" class="text-sm font-bold text-white">Confirm</h3>
+        <p id="dialog-message" class="text-xs text-zinc-400"></p>
+      </div>
+      <input
+        id="dialog-input"
+        type="text"
+        class="hidden w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500/70"
+      />
+      <div class="flex items-center justify-end gap-2">
+        <button id="dialog-cancel" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-200 hover:bg-zinc-700 transition">
+          Cancel
+        </button>
+        <button id="dialog-confirm" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <span id="toast-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * Configuration & Static Rubric Definitions
+     * ========================================================================= */
+    const STORAGE_KEY = 'senior_dotnet_scorecards_v1';
+    const ACTIVE_KEY = 'senior_dotnet_active_card_id_v1';
+    const DEFAULT_INTERVIEWER = 'Reza Shafie';
+    const DEFAULT_ROLE = 'Senior .NET Developer — CHR.Health.Core / CHR.Health.Financial';
+
+    const CATEGORIES = [
+      {
+        id: 'A',
+        title: 'Fundamentals',
+        tier: 'Mandatory',
+        weight: 0.15,
+        weightLabel: '15%',
+        mandatory: true,
+        signals: 'SOLID, DRY vs. WET, OOP, composition, Design Patterns',
+      },
+      {
+        id: 'B',
+        title: 'Core .NET & Runtime',
+        tier: 'Mandatory',
+        weight: 0.15,
+        weightLabel: '15%',
+        mandatory: true,
+        signals: 'DI lifetimes, async/await, ThreadPool, GC/Span<T>, Result pattern',
+      },
+      {
+        id: 'C',
+        title: 'EF Core & Data Access',
+        tier: 'Mandatory',
+        weight: 0.15,
+        weightLabel: '15%',
+        mandatory: true,
+        signals: 'Direct DbContext, tracking/N+1, Dapper/raw SQL, concurrency',
+      },
+      {
+        id: 'D',
+        title: 'SQL Server',
+        tier: 'Mandatory',
+        weight: 0.15,
+        weightLabel: '15%',
+        mandatory: true,
+        signals: 'Indexes, execution plans, SARGability, isolation levels, deadlocks',
+      },
+      {
+        id: 'E',
+        title: 'Distributed Systems & Infra',
+        tier: 'Mandatory',
+        weight: 0.15,
+        weightLabel: '15%',
+        mandatory: true,
+        signals: 'Idempotency, Outbox/Inbox, brokers, Redis, Docker/K8s, observability',
+      },
+      {
+        id: 'F',
+        title: 'TDD & Testing',
+        tier: 'Strong Nice-to-Have',
+        weight: 0.075,
+        weightLabel: '7.5%',
+        mandatory: false,
+        signals: 'Behavior vs. mocks, WebApplicationFactory, Testcontainers',
+      },
+      {
+        id: 'G',
+        title: 'DDD & Tactical Patterns',
+        tier: 'Strong Nice-to-Have',
+        weight: 0.075,
+        weightLabel: '7.5%',
+        mandatory: false,
+        signals: 'Bounded Contexts, Aggregates, Value Objects, ACL',
+      },
+      {
+        id: 'H',
+        title: 'InsurTech / FinTech',
+        tier: 'JD Bonus',
+        weight: 0.05,
+        weightLabel: '5%',
+        mandatory: false,
+        signals: 'Append-only ledgers, amendments, refunds, audit trails, decimal',
+      },
+      {
+        id: 'I',
+        title: 'AI Systems & Agents',
+        tier: 'JD Bonus',
+        weight: 0.05,
+        weightLabel: '5%',
+        mandatory: false,
+        signals: 'Tool/MCP schemas, auth/PII guardrails, evals vs. rules engine',
+      },
+    ];
+
+    const PROBE_LEVELS = [
+      { id: 'L1', label: 'Level 1', title: 'Modeling & SOLID', desc: 'Entities, validation placement, Result vs. exceptions' },
+      { id: 'L2', label: 'Level 2', title: 'EF Core & SQL Server', desc: 'Indexing & double-submit protection' },
+      { id: 'L3', label: 'Level 3', title: 'Failure & Consistency', desc: 'Crash/timeout self-healing (Outbox / idempotency / reconciliation)' },
+      { id: 'L4', label: 'Level 4 (Bonus)', title: 'History / AI', desc: 'Retroactive amendment audit + safe AI triage boundary' },
+    ];
+
+    const PROBE_OPTIONS = ['Weak', 'Solid', 'Strong', 'N/A'];
+
+    /* =========================================================================
+     * State Management
+     * ========================================================================= */
+    let cards = [];
+    let activeCardId = null;
+    const openNoteDrawers = new Set();
+
+    function todayISO() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function createBlankCard(name = 'New Candidate') {
+      const id = 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      const scores = {};
+      const notes = {};
+      CATEGORIES.forEach((c) => {
+        scores[c.id] = null;
+        notes[c.id] = '';
+      });
+      const probe = {};
+      PROBE_LEVELS.forEach((p) => {
+        probe[p.id] = null;
+      });
+      return {
+        id,
+        candidate: name,
+        interviewer: DEFAULT_INTERVIEWER,
+        date: todayISO(),
+        role: DEFAULT_ROLE,
+        scores,
+        notes,
+        probe,
+        summary: {
+          strength: '',
+          risk: '',
+          followup: '',
+        },
+        updatedAt: Date.now(),
+      };
+    }
+
+    function getActiveCard() {
+      return cards.find((c) => c.id === activeCardId) || cards[0];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+        localStorage.setItem(ACTIVE_KEY, activeCardId || '');
+      } catch (err) {
+        console.error('Failed to save to localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cards = parsed;
+        } else {
+          cards = [createBlankCard('Candidate 1')];
+        }
+        const savedActive = localStorage.getItem(ACTIVE_KEY);
+        activeCardId = cards.some((c) => c.id === savedActive) ? savedActive : cards[0].id;
+      } catch (err) {
+        console.error('Failed to load state:', err);
+        cards = [createBlankCard('Candidate 1')];
+        activeCardId = cards[0].id;
+      }
+    }
+
+    /* =========================================================================
+     * UTF-8-safe Base64 Helpers for #data= URL Sharing
+     * ========================================================================= */
+    function encodeCardToBase64(cardObj) {
+      const json = JSON.stringify(cardObj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeCardFromBase64(b64) {
+      let normalized = b64.replace(/-/g, '+').replace(/_/g, '/');
+      while (normalized.length % 4 !== 0) normalized += '=';
+      const binary = atob(normalized);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    function checkUrlHashForSharedCard() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#data=')) return;
+      try {
+        const encoded = hash.slice(6);
+        const incoming = decodeCardFromBase64(encoded);
+        if (!incoming || typeof incoming !== 'object' || !incoming.scores) return;
+
+        // Ensure card structure has all required keys
+        const normalized = Object.assign(createBlankCard(incoming.candidate || 'Shared Candidate'), incoming);
+        if (!normalized.id) normalized.id = 'shared_' + Date.now().toString(36);
+
+        const existingIdx = cards.findIndex((c) => c.id === normalized.id);
+        if (existingIdx >= 0) {
+          cards[existingIdx] = normalized;
+        } else {
+          cards.unshift(normalized);
+        }
+        activeCardId = normalized.id;
+        saveState();
+
+        // Show shared link banner
+        const banner = document.getElementById('shared-banner');
+        if (banner) banner.classList.remove('hidden');
+
+        // Clean URL hash cleanly without reload
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (_) {}
+      } catch (err) {
+        console.error('Could not decode shared link:', err);
+        showToast('Invalid shareable link data', 'rose');
+      }
+    }
+
+    /* =========================================================================
+     * Weighted Calculation & Decision Logic
+     * ========================================================================= */
+    function computeMetrics(card) {
+      let weightedSum = 0;
+      let scoredCount = 0;
+      let hasOneInMandatory = false;
+      let hasTwoInMandatory = false;
+      let hasMissingInMandatory = false;
+
+      CATEGORIES.forEach((cat) => {
+        const val = Number(card.scores[cat.id]);
+        if (val >= 1 && val <= 4) {
+          scoredCount += 1;
+          weightedSum += val * cat.weight;
+          if (cat.mandatory) {
+            if (val === 1) hasOneInMandatory = true;
+            if (val === 2) hasTwoInMandatory = true;
+          }
+        } else if (cat.mandatory) {
+          hasMissingInMandatory = true;
+        }
+      });
+
+      const totalRounded = Math.round(weightedSum * 100) / 100;
+      let decision = {
+        label: 'Score A–I to evaluate',
+        short: 'Pending',
+        tone: 'zinc',
+      };
+
+      if (scoredCount === 0) {
+        return { total: totalRounded, scoredCount, decision };
+      }
+
+      if (hasOneInMandatory || (scoredCount === CATEGORIES.length && totalRounded < 2.7)) {
+        decision = {
+          label: hasOneInMandatory ? 'No Hire (1 in A–E)' : 'No Hire',
+          short: 'No Hire',
+          tone: 'rose',
+        };
+      } else if (scoredCount < CATEGORIES.length && totalRounded < 2.7) {
+        decision = {
+          label: `In Progress (${scoredCount}/9 scored)`,
+          short: 'In Progress',
+          tone: 'zinc',
+        };
+      } else if (totalRounded >= 3.2 && !hasOneInMandatory && !hasTwoInMandatory && !hasMissingInMandatory) {
+        decision = {
+          label: 'Strong Yes / Hire',
+          short: 'Strong Yes',
+          tone: 'emerald',
+        };
+      } else if (totalRounded >= 2.7 && totalRounded < 3.2) {
+        decision = {
+          label: 'Lean Yes / Follow-up Pairing',
+          short: 'Lean Yes',
+          tone: 'amber',
+        };
+      } else if (totalRounded >= 3.2 && (hasTwoInMandatory || hasMissingInMandatory)) {
+        decision = {
+          label: hasTwoInMandatory
+            ? 'Lean Yes (2 in A–E)'
+            : 'Lean Yes (A–E incomplete)',
+          short: 'Lean Yes',
+          tone: 'amber',
+        };
+      }
+
+      return { total: totalRounded, scoredCount, decision };
+    }
+
+    function toneClasses(tone) {
+      if (tone === 'emerald') {
+        return {
+          badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          text: 'text-emerald-400',
+        };
+      }
+      if (tone === 'amber') {
+        return {
+          badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          text: 'text-amber-400',
+        };
+      }
+      if (tone === 'rose') {
+        return {
+          badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          text: 'text-rose-400',
+        };
+      }
+      return {
+        badge: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+        text: 'text-zinc-400',
+      };
+    }
+
+    /* =========================================================================
+     * Rendering Functions
+     * ========================================================================= */
+    function renderTabs() {
+      const container = document.getElementById('candidate-tabs');
+      container.innerHTML = '';
+      cards.forEach((card) => {
+        const isActive = card.id === activeCardId;
+        const { total, decision } = computeMetrics(card);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-zinc-950 shadow-sm transition'
+          : 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800 transition';
+
+        const dotColor =
+          decision.tone === 'emerald'
+            ? 'bg-emerald-400'
+            : decision.tone === 'amber'
+            ? 'bg-amber-400'
+            : decision.tone === 'rose'
+            ? 'bg-rose-400'
+            : 'bg-zinc-500';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'max-w-[130px] truncate';
+        nameSpan.textContent = card.candidate || 'Untitled';
+
+        const scoreSpan = document.createElement('span');
+        scoreSpan.className = `text-[10px] font-bold tabular-nums ${isActive ? 'text-zinc-600' : 'text-zinc-500'}`;
+        scoreSpan.textContent = total.toFixed(2);
+
+        const dot = document.createElement('span');
+        dot.className = `h-1.5 w-1.5 rounded-full ${dotColor}`;
+
+        btn.appendChild(dot);
+        btn.appendChild(nameSpan);
+        btn.appendChild(scoreSpan);
+
+        btn.addEventListener('click', () => {
+          activeCardId = card.id;
+          saveState();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMetadata(card) {
+      document.getElementById('field-candidate').value = card.candidate || '';
+      document.getElementById('field-interviewer').value = card.interviewer || '';
+      document.getElementById('field-date').value = card.date || todayISO();
+      document.getElementById('field-role').value = card.role || '';
+      document.getElementById('field-strength').value = card.summary?.strength || '';
+      document.getElementById('field-risk').value = card.summary?.risk || '';
+      document.getElementById('field-followup').value = card.summary?.followup || '';
+    }
+
+    function scoreButtonStyle(val, isSelected) {
+      if (!isSelected) {
+        return 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700';
+      }
+      if (val === 1) return 'bg-rose-500/20 border-rose-500 text-rose-200 ring-1 ring-rose-500/40';
+      if (val === 2) return 'bg-amber-500/20 border-amber-500 text-amber-200 ring-1 ring-amber-500/40';
+      if (val === 3) return 'bg-sky-500/20 border-sky-500 text-sky-200 ring-1 ring-sky-500/40';
+      return 'bg-emerald-500/20 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/40';
+    }
+
+    function tierBadgeClass(tier) {
+      if (tier === 'Mandatory') return 'bg-rose-500/10 text-rose-300 border-rose-500/20';
+      if (tier === 'Strong Nice-to-Have') return 'bg-sky-500/10 text-sky-300 border-sky-500/20';
+      return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20';
+    }
+
+    function renderMatrix(card) {
+      const container = document.getElementById('matrix-container');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const currentScore = card.scores[cat.id];
+        const weighted = currentScore ? (currentScore * cat.weight).toFixed(2) : '—';
+        const noteText = card.notes[cat.id] || '';
+        const isOpen = openNoteDrawers.has(cat.id) || noteText.trim().length > 0;
+
+        const el = document.createElement('div');
+        el.className = 'rounded-2xl bg-zinc-900/80 border border-zinc-800/90 p-3.5 shadow-sm';
+
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center justify-center h-5 w-5 rounded-md bg-zinc-800 text-[11px] font-bold text-white">${cat.id}</span>
+                <h3 class="text-sm font-bold text-white leading-tight">${cat.title}</h3>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${tierBadgeClass(cat.tier)}">${cat.tier}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 leading-snug">${cat.signals}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] font-medium text-zinc-500">Wt ${cat.weightLabel}</div>
+              <div class="text-xs font-bold tabular-nums text-zinc-200 mt-0.5" data-weighted="${cat.id}">${weighted}</div>
+            </div>
+          </div>
+
+          <!-- 1–4 Thumb-Friendly Score Pills -->
+          <div class="grid grid-cols-4 gap-2 mt-3" role="group" aria-label="Score for ${cat.title}">
+            ${[1, 2, 3, 4]
+              .map((v) => {
+                const selected = currentScore === v;
+                return `
+                  <button
+                    type="button"
+                    data-cat="${cat.id}"
+                    data-val="${v}"
+                    class="score-btn h-11 rounded-xl border text-sm font-bold transition active:scale-95 ${scoreButtonStyle(v, selected)}"
+                  >
+                    ${v}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Expandable Notes Toggle -->
+          <div class="mt-2.5 flex items-center justify-between">
+            <button
+              type="button"
+              data-toggle-note="${cat.id}"
+              class="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 py-1 transition"
+            >
+              <svg class="w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+              <span>${noteText.trim() ? 'Notes (has text)' : 'Add notes / evidence'}</span>
+            </button>
+            ${
+              currentScore
+                ? `<button type="button" data-clear-cat="${cat.id}" class="text-[10px] font-medium text-zinc-500 hover:text-zinc-300 px-1.5 py-0.5">Clear</button>`
+                : ''
+            }
+          </div>
+
+          <div class="notes-drawer ${isOpen ? 'notes-open' : 'notes-closed'}" data-drawer="${cat.id}">
+            <textarea
+              data-note-input="${cat.id}"
+              rows="2"
+              placeholder="Evidence, concrete examples, tradeoffs mentioned..."
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 focus:ring-1 focus:ring-emerald-500/40 resize-y"
+            ></textarea>
+          </div>
+        `;
+
+        const textarea = el.querySelector(`[data-note-input="${cat.id}"]`);
+        textarea.value = noteText;
+
+        // Bind score pills
+        el.querySelectorAll('.score-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.val);
+            card.scores[cat.id] = card.scores[cat.id] === val ? null : val;
+            card.updatedAt = Date.now();
+            saveState();
+            renderMatrix(card);
+            renderLiveFooter(card);
+            renderTabs();
+          });
+        });
+
+        // Bind clear score
+        const clearBtn = el.querySelector(`[data-clear-cat="${cat.id}"]`);
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            card.scores[cat.id] = null;
+            card.updatedAt = Date.now();
+            saveState();
+            renderMatrix(card);
+            renderLiveFooter(card);
+            renderTabs();
+          });
+        }
+
+        // Bind notes toggle
+        const toggleBtn = el.querySelector(`[data-toggle-note="${cat.id}"]`);
+        toggleBtn.addEventListener('click', () => {
+          const drawer = el.querySelector(`[data-drawer="${cat.id}"]`);
+          const icon = toggleBtn.querySelector('svg');
+          if (drawer.classList.contains('notes-open')) {
+            drawer.classList.remove('notes-open');
+            drawer.classList.add('notes-closed');
+            openNoteDrawers.delete(cat.id);
+            icon.classList.remove('rotate-90');
+          } else {
+            drawer.classList.remove('notes-closed');
+            drawer.classList.add('notes-open');
+            openNoteDrawers.add(cat.id);
+            icon.classList.add('rotate-90');
+            setTimeout(() => textarea.focus(), 120);
+          }
+        });
+
+        // Bind notes input
+        textarea.addEventListener('input', (e) => {
+          card.notes[cat.id] = e.target.value;
+          card.updatedAt = Date.now();
+          saveState();
+        });
+
+        container.appendChild(el);
+      });
+    }
+
+    function probeBtnClass(opt, isSelected) {
+      if (!isSelected) {
+        return 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white';
+      }
+      if (opt === 'Weak') return 'bg-rose-500/20 border-rose-500 text-rose-200';
+      if (opt === 'Solid') return 'bg-sky-500/20 border-sky-500 text-sky-200';
+      if (opt === 'Strong') return 'bg-emerald-500/20 border-emerald-500 text-emerald-200';
+      return 'bg-zinc-700/60 border-zinc-500 text-zinc-100';
+    }
+
+    function renderProbe(card) {
+      const container = document.getElementById('probe-container');
+      container.innerHTML = '';
+
+      PROBE_LEVELS.forEach((lvl) => {
+        const selectedVal = card.probe?.[lvl.id] || null;
+        const row = document.createElement('div');
+        row.className = 'rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-3 space-y-2.5';
+
+        row.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">${lvl.label}</span>
+              <span class="text-xs font-semibold text-white">${lvl.title}</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 mt-0.5">${lvl.desc}</p>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            ${PROBE_OPTIONS.map((opt) => {
+              const active = selectedVal === opt;
+              return `
+                <button
+                  type="button"
+                  data-probe="${lvl.id}"
+                  data-opt="${opt}"
+                  class="py-2 rounded-lg border text-[11px] font-semibold transition active:scale-95 ${probeBtnClass(opt, active)}"
+                >
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        row.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!card.probe) card.probe = {};
+            const opt = btn.dataset.opt;
+            card.probe[lvl.id] = card.probe[lvl.id] === opt ? null : opt;
+            card.updatedAt = Date.now();
+            saveState();
+            renderProbe(card);
+          });
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function renderLiveFooter(card) {
+      const { total, scoredCount, decision } = computeMetrics(card);
+      const tone = toneClasses(decision.tone);
+
+      document.getElementById('footer-score').textContent = total.toFixed(2);
+      const fBadge = document.getElementById('footer-badge');
+      fBadge.textContent = decision.label;
+      fBadge.className = `inline-flex items-center gap-1 text-[11px] font-bold truncate mt-0.5 ${tone.text}`;
+
+      const sBadge = document.getElementById('summary-badge');
+      sBadge.textContent = decision.short;
+      sBadge.className = `inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${tone.badge}`;
+
+      document.getElementById('scored-count').textContent = `${scoredCount} / 9 scored`;
+    }
+
+    function renderAll() {
+      const card = getActiveCard();
+      renderTabs();
+      renderMetadata(card);
+      renderMatrix(card);
+      renderProbe(card);
+      renderLiveFooter(card);
+    }
+
+    /* =========================================================================
+     * Clipboard, Toast & Custom Modal Helpers
+     * ========================================================================= */
+    let toastTimer = null;
+    function showToast(message, tone = 'emerald') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      dot.className =
+        tone === 'rose'
+          ? 'h-2 w-2 rounded-full bg-rose-400'
+          : tone === 'amber'
+          ? 'h-2 w-2 rounded-full bg-amber-400'
+          : 'h-2 w-2 rounded-full bg-emerald-400';
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          console.error('execCommand copy failed:', err);
+        }
+        document.body.removeChild(ta);
+        resolve(ok);
+      });
+    }
+
+    function openDialog({ title, message, showInput = false, defaultValue = '', confirmText = 'Confirm', confirmTone = 'emerald' }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('dialog-modal');
+        const titleEl = document.getElementById('dialog-title');
+        const msgEl = document.getElementById('dialog-message');
+        const inputEl = document.getElementById('dialog-input');
+        const btnCancel = document.getElementById('dialog-cancel');
+        const btnConfirm = document.getElementById('dialog-confirm');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        btnConfirm.textContent = confirmText;
+        btnConfirm.className =
+          confirmTone === 'rose'
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition';
+
+        if (showInput) {
+          inputEl.classList.remove('hidden');
+          inputEl.value = defaultValue;
+        } else {
+          inputEl.classList.add('hidden');
+          inputEl.value = '';
+        }
+
+        modal.classList.remove('hidden');
+        if (showInput) setTimeout(() => inputEl.focus(), 60);
+
+        const cleanup = () => {
+          modal.classList.add('hidden');
+          btnCancel.removeEventListener('click', onCancel);
+          btnConfirm.removeEventListener('click', onConfirm);
+          inputEl.removeEventListener('keydown', onKey);
+        };
+
+        const onCancel = () => {
+          cleanup();
+          resolve(null);
+        };
+        const onConfirm = () => {
+          const val = showInput ? inputEl.value.trim() : true;
+          cleanup();
+          resolve(val);
+        };
+        const onKey = (e) => {
+          if (e.key === 'Enter') onConfirm();
+          if (e.key === 'Escape') onCancel();
+        };
+
+        btnCancel.addEventListener('click', onCancel);
+        btnConfirm.addEventListener('click', onConfirm);
+        inputEl.addEventListener('keydown', onKey);
+      });
+    }
+
+    /* =========================================================================
+     * Export & Share Builders
+     * ========================================================================= */
+    function buildShareableLink(card) {
+      const encoded = encodeCardToBase64(card);
+      const baseUrl = window.location.href.split('#')[0];
+      return `${baseUrl}#data=${encoded}`;
+    }
+
+    function buildMarkdownSummary(card) {
+      const { total, decision } = computeMetrics(card);
+      const lines = [
+        `# Senior .NET Developer — Interview Scorecard`,
+        `**Candidate:** ${card.candidate || '—'} | **Date:** ${card.date || '—'} | **Interviewer:** ${card.interviewer || '—'}`,
+        `**Role / Team:** ${card.role || '—'}`,
+        `**Decision:** **${decision.label}** (\`${total.toFixed(2)} / 4.00\`)`,
+        ``,
+        `| # | Area | Wt | Score | Weighted | Notes |`,
+        `| :-: | :--- | :---: | :---: | :---: | :--- |`,
+      ];
+
+      CATEGORIES.forEach((cat) => {
+        const s = card.scores[cat.id];
+        const w = s ? (s * cat.weight).toFixed(2) : '—';
+        const note = (card.notes[cat.id] || '').replace(/\r?\n/g, ' ').replace(/\|/g, '/').trim();
+        lines.push(`| **${cat.id}** | ${cat.title} | ${cat.weightLabel} | ${s ?? '—'} | ${w} | ${note} |`);
+      });
+
+      const probeFilled = PROBE_LEVELS.some((p) => card.probe?.[p.id]);
+      if (probeFilled) {
+        lines.push('', `### Master System Design Probe`);
+        PROBE_LEVELS.forEach((p) => {
+          const val = card.probe?.[p.id] || '—';
+          lines.push(`- **${p.label} (${p.title}):** ${val}`);
+        });
+      }
+
+      lines.push(
+        '',
+        `### Debrief Summary`,
+        `- **Top Strength:** ${(card.summary?.strength || '—').trim()}`,
+        `- **Biggest Risk / Tradeoff Concern:** ${(card.summary?.risk || '—').trim()}`,
+        `- **Follow-Up Question:** ${(card.summary?.followup || '—').trim()}`
+      );
+
+      return lines.join('\n');
+    }
+
+    /* =========================================================================
+     * Wire Up Global Events
+     * ========================================================================= */
+    function bindStaticEvents() {
+      // Metadata live binding
+      const bindInput = (id, updater) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const card = getActiveCard();
+          updater(card, e.target.value);
+          card.updatedAt = Date.now();
+          saveState();
+          if (id === 'field-candidate') renderTabs();
+        });
+      };
+      bindInput('field-candidate', (c, v) => { c.candidate = v; });
+      bindInput('field-interviewer', (c, v) => { c.interviewer = v; });
+      bindInput('field-date', (c, v) => { c.date = v; });
+      bindInput('field-role', (c, v) => { c.role = v; });
+      bindInput('field-strength', (c, v) => {
+        if (!c.summary) c.summary = {};
+        c.summary.strength = v;
+      });
+      bindInput('field-risk', (c, v) => {
+        if (!c.summary) c.summary = {};
+        c.summary.risk = v;
+      });
+      bindInput('field-followup', (c, v) => {
+        if (!c.summary) c.summary = {};
+        c.summary.followup = v;
+      });
+
+      // New card
+      document.getElementById('btn-new-card').addEventListener('click', async () => {
+        const name = await openDialog({
+          title: 'New Candidate Card',
+          message: 'Enter the candidate name to start a fresh scorecard.',
+          showInput: true,
+          defaultValue: '',
+          confirmText: 'Create Card',
+        });
+        if (name === null) return;
+        const card = createBlankCard(name || `Candidate ${cards.length + 1}`);
+        cards.unshift(card);
+        activeCardId = card.id;
+        openNoteDrawers.clear();
+        saveState();
+        renderAll();
+        showToast('Created new candidate card');
+      });
+
+      // Rename card
+      document.getElementById('btn-rename-card').addEventListener('click', async () => {
+        const card = getActiveCard();
+        const name = await openDialog({
+          title: 'Rename Candidate',
+          message: 'Update the display name for this scorecard card.',
+          showInput: true,
+          defaultValue: card.candidate || '',
+          confirmText: 'Save Name',
+        });
+        if (!name) return;
+        card.candidate = name;
+        card.updatedAt = Date.now();
+        saveState();
+        renderAll();
+        showToast('Card renamed');
+      });
+
+      // Delete card
+      document.getElementById('btn-delete-card').addEventListener('click', async () => {
+        const card = getActiveCard();
+        const ok = await openDialog({
+          title: 'Delete Scorecard?',
+          message: `Remove "${card.candidate || 'Untitled'}" from this device?`,
+          confirmText: 'Delete',
+          confirmTone: 'rose',
+        });
+        if (!ok) return;
+        cards = cards.filter((c) => c.id !== card.id);
+        if (cards.length === 0) {
+          cards = [createBlankCard('Candidate 1')];
+        }
+        activeCardId = cards[0].id;
+        saveState();
+        renderAll();
+        showToast('Card deleted', 'amber');
+      });
+
+      // Dismiss shared banner
+      document.getElementById('btn-dismiss-shared').addEventListener('click', () => {
+        document.getElementById('shared-banner').classList.add('hidden');
+      });
+
+      // Share link buttons
+      const handleCopyLink = async () => {
+        const card = getActiveCard();
+        const link = buildShareableLink(card);
+        const ok = await copyTextToClipboard(link);
+        showToast(ok ? 'Shareable link copied!' : 'Copy failed — try manually', ok ? 'emerald' : 'rose');
+      };
+      document.getElementById('btn-copy-link').addEventListener('click', handleCopyLink);
+      document.getElementById('btn-copy-link-inline').addEventListener('click', handleCopyLink);
+
+      // Copy Markdown buttons
+      const handleCopyMd = async () => {
+        const card = getActiveCard();
+        const md = buildMarkdownSummary(card);
+        const ok = await copyTextToClipboard(md);
+        showToast(ok ? 'Markdown summary copied!' : 'Copy failed — try manually', ok ? 'emerald' : 'rose');
+      };
+      document.getElementById('btn-copy-md').addEventListener('click', handleCopyMd);
+      document.getElementById('btn-copy-md-inline').addEventListener('click', handleCopyMd);
+
+      // Menu modal
+      const menuModal = document.getElementById('menu-modal');
+      document.getElementById('btn-menu-toggle').addEventListener('click', () => {
+        menuModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-menu').addEventListener('click', () => {
+        menuModal.classList.add('hidden');
+      });
+      menuModal.addEventListener('click', (e) => {
+        if (e.target === menuModal) menuModal.classList.add('hidden');
+      });
+
+      // Export JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(cards, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dotnet-scorecards-${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        menuModal.classList.add('hidden');
+        showToast('Exported JSON backup');
+      });
+
+      // Import JSON
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            const list = Array.isArray(imported) ? imported : [imported];
+            let added = 0;
+            list.forEach((item) => {
+              if (item && typeof item === 'object' && item.scores) {
+                const normalized = Object.assign(createBlankCard(item.candidate || 'Imported'), item);
+                const idx = cards.findIndex((c) => c.id === normalized.id);
+                if (idx >= 0) cards[idx] = normalized;
+                else cards.unshift(normalized);
+                added++;
+              }
+            });
+            if (added > 0) {
+              activeCardId = cards[0].id;
+              saveState();
+              renderAll();
+              showToast(`Imported ${added} card(s)`);
+            } else {
+              showToast('No valid cards found in file', 'rose');
+            }
+          } catch (err) {
+            console.error('Import error:', err);
+            showToast('Invalid JSON file', 'rose');
+          } finally {
+            e.target.value = '';
+            menuModal.classList.add('hidden');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Clear active card scores
+      document.getElementById('btn-reset-scores').addEventListener('click', async () => {
+        menuModal.classList.add('hidden');
+        const ok = await openDialog({
+          title: 'Clear Scores?',
+          message: 'Reset all A–I scores and probe selections for the active card?',
+          confirmText: 'Clear',
+          confirmTone: 'rose',
+        });
+        if (!ok) return;
+        const card = getActiveCard();
+        CATEGORIES.forEach((c) => { card.scores[c.id] = null; });
+        PROBE_LEVELS.forEach((p) => { card.probe[p.id] = null; });
+        card.updatedAt = Date.now();
+        saveState();
+        renderAll();
+        showToast('Scores cleared', 'amber');
+      });
+    }
+
+    /* =========================================================================
+     * Boot
+     * ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      checkUrlHashForSharedCard();
+      bindStaticEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
